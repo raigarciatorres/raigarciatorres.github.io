@@ -1,30 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rai Garcia Torres — Carreira Acadêmica</title>
+  <title>Rai Garcia Torres — Curriculum Vitae</title>
 
-  <!-- Anti-FOUC: aplica o tema salvo (padrão inicial: Dark Space) antes da renderização -->
+  <!-- Anti-FOUC: aplica o tema salvo (padrão: Papel Claro LaTeX) antes da renderização -->
   <script>
     (function () {
       try {
-        const saved = localStorage.getItem('rgt-academic-theme');
-        if (saved === 'light') {
-          document.documentElement.classList.remove('dark');
-        } else {
+        const saved = localStorage.getItem('rgt-latex-theme');
+        if (saved === 'dark') {
           document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
         }
-      } catch (e) {
-        document.documentElement.classList.add('dark');
-      }
+      } catch (e) {}
     })();
   </script>
 
-  <!-- Google Fonts: Playfair Display (editorial acadêmico) + Inter (UI/leitura limpa) -->
+  <!-- Google Fonts: STIX Two Text (estética Computer/Latin Modern) + EB Garamond + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -34,18 +32,23 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+            latex: ['"STIX Two Text"', '"EB Garamond"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
           },
           colors: {
-            cosmos: {
-              bg: '#05070c',
-              surface: '#0b0f19',
-              sky: '#38bdf8',
-              sand: '#d6c3a5',
-              lightBg: '#f6f5f2',
-              lightInk: '#16181d',
-              lightMuted: '#525866'
+            paper: {
+              desk: '#f3f2ee',
+              sheet: '#ffffff',
+              ink: '#141413',
+              muted: '#4b4b48',
+              rule: '#1c1c1a',
+              hairline: '#dedcd5',
+              darkDesk: '#121214',
+              darkSheet: '#18181b',
+              darkInk: '#ecebe6',
+              darkMuted: '#a6a59e',
+              darkRule: '#d4d3cc',
+              darkHairline: '#2b2b30'
             }
           }
         }
@@ -53,168 +56,143 @@
     };
   </script>
 
-  <!-- Three.js r128 via CDN -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
   <style>
-    /* Esquema de cores nativo sincronizado com o tema */
+    /* Variáveis e base tipográfica inspirada em LaTeX */
     html {
       color-scheme: light;
-      background-color: #f6f5f2;
+      background-color: #f3f2ee;
+      font-size: 16px;
     }
 
     html.dark {
       color-scheme: dark;
-      background-color: #05070c;
+      background-color: #121214;
     }
 
     body {
-      background-color: #f6f5f2;
-      color: #16181d;
+      font-family: "STIX Two Text", "EB Garamond", Georgia, serif;
+      background-color: #f3f2ee;
+      color: #141413;
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-      transition: background-color 0.4s ease, color 0.4s ease;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     html.dark body {
-      background-color: #05070c;
-      color: #eef2f6;
+      background-color: #121214;
+      color: #ecebe6;
     }
 
-    /* Canvas WebGL 3D fixo em tela cheia */
-    #observatory-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      display: block;
-      pointer-events: none;
-      transition: opacity 0.5s ease;
+    /* Folha A4 centralizada com acabamento impresso */
+    .a4-sheet {
+      max-width: 860px;
+      background-color: #ffffff;
+      border: 1px solid #dedcd5;
+      box-shadow: 0 2px 14px rgba(20, 20, 19, 0.045);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
-    /* No modo claro editorial, a cena 3D fica etérea e suave para preservar o contraste */
-    html:not(.dark) #observatory-canvas {
-      opacity: 0.34;
+    html.dark .a4-sheet {
+      background-color: #18181b;
+      border-color: #2b2b30;
+      box-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
     }
 
-    /* Modo Exploração Livre 3D */
-    body.explore-mode #observatory-canvas {
-      pointer-events: auto;
-      cursor: grab;
-      z-index: 35;
-      opacity: 1 !important;
+    /* Títulos de seção no padrão \section{} com small-caps e \hrule fina */
+    .latex-section-title {
+      font-variant: small-caps;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      font-size: 1.18rem;
+      line-height: 1.25;
+      padding-bottom: 0.32rem;
+      border-bottom: 1px solid #1c1c1a;
+      margin-bottom: 1.15rem;
     }
 
-    body.explore-mode #observatory-canvas:active {
-      cursor: grabbing;
+    html.dark .latex-section-title {
+      border-bottom-color: #d4d3cc;
     }
 
-    body.explore-mode main,
-    body.explore-mode footer {
-      opacity: 0.06;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
+    /* Números tabulares para datas alinhadas */
+    .tabular-dates {
+      font-variant-numeric: tabular-nums;
     }
 
-    main, footer {
+    /* Ambiente itemize com travessão curto (–) */
+    .latex-itemize {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.45rem;
+    }
+
+    .latex-itemize li {
       position: relative;
-      z-index: 10;
-      transition: opacity 0.4s ease;
+      padding-left: 1.15rem;
+      margin-bottom: 0.22rem;
     }
 
-    /* Superfícies Glassmorphism (Dark Space & Claro Editorial) */
-    .obsidian-glass {
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
-      border: 1px solid rgba(22, 24, 29, 0.09);
-      box-shadow: 0 10px 34px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    html.dark .obsidian-glass {
-      background: rgba(11, 15, 25, 0.58);
-      border-color: rgba(255, 255, 255, 0.09);
-      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    .obsidian-glass:hover {
-      border-color: rgba(56, 189, 248, 0.28);
-    }
-
-    html.dark .obsidian-glass:hover {
-      border-color: rgba(214, 195, 165, 0.24);
-    }
-
-    /* Efeito Spotlight que acompanha o cursor nos cards */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .spotlight-card::before {
-      content: "";
+    .latex-itemize li::before {
+      content: "–";
       position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      background: radial-gradient(
-        460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(56, 189, 248, 0.09),
-        transparent 58%
-      );
-      z-index: 0;
+      left: 0.1rem;
+      top: 0;
+      color: #4b4b48;
     }
 
-    html.dark .spotlight-card::before {
-      background: radial-gradient(
-        460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(56, 189, 248, 0.11),
-        transparent 60%
-      );
+    html.dark .latex-itemize li::before {
+      color: #a6a59e;
     }
 
-    .spotlight-card:hover::before {
-      opacity: 1;
+    /* Links com sublinhado fino clássico de documento acadêmico */
+    .latex-link {
+      text-decoration: underline;
+      text-decoration-thickness: 0.75px;
+      text-underline-offset: 2.5px;
+      text-decoration-color: rgba(20, 20, 19, 0.35);
+      transition: text-decoration-color 0.2s ease, color 0.2s ease;
     }
 
-    .spotlight-card > * {
-      position: relative;
-      z-index: 1;
+    .latex-link:hover {
+      text-decoration-color: currentColor;
     }
 
-    /* Scroll Reveal (GPU-accelerated) */
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+    html.dark .latex-link {
+      text-decoration-color: rgba(236, 235, 230, 0.35);
     }
 
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
+    /* Destaque suave do link ativo na barra superior */
+    .nav-item-active {
+      color: #141413 !important;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
     }
 
-    /* Link ativo no ScrollSpy */
-    .nav-active {
-      color: #0284c7 !important;
-      font-weight: 600 !important;
+    html.dark .nav-item-active {
+      color: #ffffff !important;
     }
 
-    html.dark .nav-active {
-      color: #38bdf8 !important;
+    /* Filtros minimalistas estilo acadêmico */
+    .latex-filter[data-active="true"] {
+      background-color: #141413;
+      color: #ffffff;
+      border-color: #141413;
     }
 
-    /* Menu Mobile com transição em Grid */
+    html.dark .latex-filter[data-active="true"] {
+      background-color: #ecebe6;
+      color: #121214;
+      border-color: #ecebe6;
+    }
+
+    /* Menu mobile */
     .mobile-drawer {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.22s ease;
     }
 
     .mobile-drawer[data-open="true"] {
@@ -225,2061 +203,855 @@
       overflow: hidden;
     }
 
-    /* Transição suave dos painéis de abas */
-    .tab-panel-fade {
-      transition: opacity 0.22s ease, transform 0.22s ease;
+    /* ============================================================
+       @MEDIA PRINT: PDF IDÊNTICO A UM CURRÍCULO COMPILADO EM LATEX
+       ============================================================ */
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
     }
 
-    .tab-panel-fade.is-switching {
-      opacity: 0;
-      transform: translate3d(0, 8px, 0);
-    }
+    @media print {
+      html, body, html.dark, html.dark body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.42 !important;
+      }
 
-    /* Estado ativo dos filtros */
-    .filter-pill[data-active="true"] {
-      background-color: #16181d;
-      color: #ffffff;
-      border-color: #16181d;
-    }
+      .no-print {
+        display: none !important;
+      }
 
-    html.dark .filter-pill[data-active="true"] {
-      background-color: #eef2f6;
-      color: #05070c;
-      border-color: #eef2f6;
-    }
+      .print-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
 
-    /* Botão ativo do HUD Observatório 3D */
-    .hud-view-btn[data-active="true"] {
-      background: rgba(56, 189, 248, 0.16);
-      color: #0369a1;
-      border-color: rgba(56, 189, 248, 0.45);
-    }
+      .a4-sheet, html.dark .a4-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
 
-    html.dark .hud-view-btn[data-active="true"] {
-      background: rgba(56, 189, 248, 0.18);
-      color: #e0f2fe;
-      border-color: rgba(56, 189, 248, 0.42);
-    }
+      .latex-section-title, html.dark .latex-section-title {
+        color: #000000 !important;
+        border-bottom-color: #000000 !important;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
 
-    /* Respeito a movimento reduzido */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-        will-change: auto;
+      article, .cv-entry {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      a, .latex-link {
+        color: #000000 !important;
+        text-decoration: none !important;
+      }
+
+      /* Garante que todos os itens filtrados apareçam na impressão */
+      .pub-item, .course-item {
+        display: grid !important;
       }
     }
   </style>
 </head>
 
-<body class="font-sans selection:bg-sky-400/25 selection:text-sky-600 dark:selection:text-sky-200">
+<body class="selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-200 dark:selection:text-neutral-950">
 
-  <!-- Canvas WebGL 3D Realista (Planeta Terra/Exoplaneta em Órbita) -->
-  <canvas id="observatory-canvas" aria-hidden="true"></canvas>
-
-  <!-- Banner flutuante exibido no Modo Exploração Livre 3D -->
-  <div
-    id="explore-banner"
-    class="pointer-events-none fixed left-1/2 top-20 z-50 -translate-x-1/2 -translate-y-4 opacity-0 transition-all duration-300"
-  >
-    <div class="pointer-events-auto obsidian-glass flex items-center gap-3 rounded-full px-4 py-2 text-xs text-slate-700 dark:text-slate-200">
-      <span class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
-      <span>Arraste com o mouse ou toque para orbitar o planeta</span>
-      <button
-        id="exit-explore-btn"
-        type="button"
-        class="rounded-full bg-slate-900 px-3 py-1 text-[11px] font-semibold text-white transition hover:bg-sky-600 dark:bg-white dark:text-slate-950 dark:hover:bg-sky-200"
-      >
-        Voltar ao site
-      </button>
-    </div>
-  </div>
-
-  <!-- Cabeçalho Fixo com Glassmorphism, ScrollSpy e Alternador de Tema -->
-  <header id="site-header" class="sticky top-0 z-50 border-b border-black/[0.06] bg-[#f6f5f2]/75 backdrop-blur-xl transition-colors duration-300 dark:border-white/[0.07] dark:bg-[#05070c]/70">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8" aria-label="Navegação principal">
-      <!-- Logo Editorial -->
-      <a href="#topo" class="group flex shrink-0 items-center gap-3">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-black/10 bg-white/80 font-serif text-sm font-semibold tracking-tight text-slate-900 shadow-sm transition group-hover:border-sky-400/50 dark:border-white/15 dark:bg-white/[0.06] dark:text-[#d6c3a5]">
-          RGT
-        </span>
-        <span class="font-serif text-base font-semibold tracking-tight text-slate-900 dark:text-white sm:text-lg">
-          Rai Garcia Torres
-        </span>
+  <!-- Barra Superior Discreta (Estilo Leitor de PDF Acadêmico — Oculta na Impressão) -->
+  <header id="top-bar" class="no-print sticky top-0 z-40 border-b border-paper-hairline bg-paper-desk/95 backdrop-blur-sm dark:border-paper-darkHairline dark:bg-paper-darkDesk/95">
+    <nav class="mx-auto flex max-w-[960px] items-center justify-between gap-3 px-4 py-2.5 sm:px-6" aria-label="Navegação do currículo">
+      <!-- Identificação Discreta -->
+      <a href="#topo" class="shrink-0 font-mono text-xs font-medium tracking-tight text-paper-ink dark:text-paper-darkInk">
+        Rai Garcia Torres <span class="text-paper-muted dark:text-paper-darkMuted">· CV</span>
       </a>
 
-      <!-- Links Desktop -->
-      <ul class="hidden items-center gap-6 lg:flex">
-        <li><a href="#biografia" data-nav-link class="text-sm text-slate-600 transition hover:text-sky-600 dark:text-slate-400 dark:hover:text-white">Biografia</a></li>
-        <li><a href="#trajetoria" data-nav-link class="text-sm text-slate-600 transition hover:text-sky-600 dark:text-slate-400 dark:hover:text-white">Trajetória</a></li>
-        <li><a href="#publicacoes" data-nav-link class="text-sm text-slate-600 transition hover:text-sky-600 dark:text-slate-400 dark:hover:text-white">Publicações</a></li>
-        <li><a href="#cursos" data-nav-link class="text-sm text-slate-600 transition hover:text-sky-600 dark:text-slate-400 dark:hover:text-white">Cursos</a></li>
-        <li><a href="#ensino" data-nav-link class="text-sm text-slate-600 transition hover:text-sky-600 dark:text-slate-400 dark:hover:text-white">Ensino</a></li>
-        <li><a href="#contato" data-nav-link class="text-sm text-slate-600 transition hover:text-sky-600 dark:text-slate-400 dark:hover:text-white">Contato</a></li>
+      <!-- Links de Navegação Rápida (Desktop) -->
+      <ul class="hidden items-center gap-4 text-[13px] text-paper-muted dark:text-paper-darkMuted lg:flex">
+        <li><a href="#perfil" data-nav-link class="transition hover:text-paper-ink dark:hover:text-white">Perfil</a></li>
+        <li><a href="#formacao" data-nav-link class="transition hover:text-paper-ink dark:hover:text-white">Formação</a></li>
+        <li><a href="#experiencia" data-nav-link class="transition hover:text-paper-ink dark:hover:text-white">Experiência</a></li>
+        <li><a href="#publicacoes" data-nav-link class="transition hover:text-paper-ink dark:hover:text-white">Publicações</a></li>
+        <li><a href="#ensino" data-nav-link class="transition hover:text-paper-ink dark:hover:text-white">Ensino</a></li>
+        <li><a href="#cursos" data-nav-link class="transition hover:text-paper-ink dark:hover:text-white">Cursos</a></li>
+        <li><a href="#contato" data-nav-link class="transition hover:text-paper-ink dark:hover:text-white">Contato</a></li>
       </ul>
 
-      <!-- Ações do Topo -->
-      <div class="flex shrink-0 items-center gap-2">
-        <!-- Botão Alternar Modo Claro / Escuro -->
+      <!-- Ações à Direita -->
+      <div class="flex shrink-0 items-center gap-1.5">
         <button
-          id="theme-toggle"
+          id="print-btn"
           type="button"
-          aria-label="Alternar tema claro ou escuro"
-          title="Alternar Modo Escuro (Cosmos) / Claro (Editorial)"
-          class="inline-flex h-9 items-center gap-2 rounded-full border border-black/10 bg-white/80 px-3 text-xs font-medium text-slate-700 transition hover:border-sky-400/50 hover:text-slate-950 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-sky-400/40 dark:hover:text-white"
+          title="Imprimir ou salvar como PDF"
+          class="inline-flex items-center gap-1.5 rounded border border-paper-hairline bg-white px-2.5 py-1 font-mono text-[11px] text-paper-ink transition hover:border-paper-ink dark:border-paper-darkHairline dark:bg-paper-darkSheet dark:text-paper-darkInk dark:hover:border-paper-darkRule"
         >
-          <span class="relative flex h-4 w-4 items-center justify-center">
-            <!-- Ícone Lua (Modo Claro ativo -> clique para Cosmos) -->
-            <svg class="h-4 w-4 rotate-0 scale-100 text-slate-700 transition-all duration-300 dark:-rotate-90 dark:scale-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-            <!-- Ícone Sol (Modo Escuro ativo -> clique para Claro) -->
-            <svg class="absolute h-4 w-4 rotate-90 scale-0 text-[#d6c3a5] transition-all duration-300 dark:rotate-0 dark:scale-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          </span>
-          <span id="theme-label" class="hidden sm:inline">Claro</span>
+          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V4h12v5M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v6H6v-6z" />
+          </svg>
+          <span class="hidden sm:inline">Imprimir / PDF</span>
         </button>
 
-        <!-- Botão Discreto CV PDF -->
         <a
           href="raigarciatorres.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-sky-600 dark:bg-white dark:text-slate-950 dark:hover:bg-sky-200 sm:inline-flex"
+          title="Baixar PDF oficial"
+          class="inline-flex items-center gap-1 rounded border border-paper-ink bg-paper-ink px-2.5 py-1 font-mono text-[11px] text-white transition hover:opacity-85 dark:border-paper-darkInk dark:bg-paper-darkInk dark:text-paper-darkDesk"
         >
-          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-          </svg>
-          <span>CV PDF</span>
+          <span>PDF</span>
+          <span aria-hidden="true">↓</span>
         </a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Alternar modo papel claro ou leitura noturna"
+          title="Alternar Papel Claro / Noturno"
+          class="inline-flex h-7 w-7 items-center justify-center rounded border border-paper-hairline bg-white text-paper-ink transition hover:border-paper-ink dark:border-paper-darkHairline dark:bg-paper-darkSheet dark:text-paper-darkInk dark:hover:border-paper-darkRule"
+        >
+          <!-- Lua (visível no claro) -->
+          <svg class="h-3.5 w-3.5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <!-- Sol (visível no escuro) -->
+          <svg class="hidden h-3.5 w-3.5 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
 
         <!-- Botão Menu Mobile -->
         <button
           id="mobile-menu-btn"
           type="button"
-          aria-label="Abrir menu de navegação"
+          aria-label="Abrir índice de seções"
           aria-expanded="false"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white/75 text-slate-800 transition hover:bg-white dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:bg-white/10 lg:hidden"
+          class="inline-flex h-7 w-7 items-center justify-center rounded border border-paper-hairline bg-white text-paper-ink dark:border-paper-darkHairline dark:bg-paper-darkSheet dark:text-paper-darkInk lg:hidden"
         >
-          <svg id="icon-menu-open" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg id="icon-open" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-          <svg id="icon-menu-close" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg id="icon-close" class="hidden h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </nav>
 
-    <!-- Menu Mobile -->
-    <div id="mobile-menu" data-open="false" class="mobile-drawer border-t border-black/[0.06] bg-[#f6f5f2]/95 backdrop-blur-2xl dark:border-white/[0.06] dark:bg-[#05070c]/95 lg:hidden">
+    <!-- Gaveta Mobile -->
+    <div id="mobile-menu" data-open="false" class="mobile-drawer border-t border-paper-hairline bg-paper-desk dark:border-paper-darkHairline dark:bg-paper-darkDesk lg:hidden">
       <div class="mobile-drawer-inner">
-        <div class="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4">
-          <a href="#biografia" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-black/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white">Biografia</a>
-          <a href="#trajetoria" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-black/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white">Trajetória</a>
-          <a href="#publicacoes" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-black/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white">Publicações</a>
-          <a href="#cursos" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-black/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white">Cursos</a>
-          <a href="#ensino" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-black/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white">Ensino</a>
-          <a href="#contato" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-black/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white">Contato</a>
-          <a
-            href="raigarciatorres.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mobile-nav-link mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white dark:bg-white dark:text-slate-950"
-          >
-            Download Currículo (PDF)
-          </a>
+        <div class="mx-auto flex max-w-[960px] flex-wrap gap-x-4 gap-y-2 px-4 py-3 text-sm text-paper-muted dark:text-paper-darkMuted">
+          <a href="#perfil" class="mobile-link hover:text-paper-ink dark:hover:text-white">Perfil</a>
+          <a href="#formacao" class="mobile-link hover:text-paper-ink dark:hover:text-white">Formação</a>
+          <a href="#experiencia" class="mobile-link hover:text-paper-ink dark:hover:text-white">Experiência</a>
+          <a href="#publicacoes" class="mobile-link hover:text-paper-ink dark:hover:text-white">Publicações</a>
+          <a href="#ensino" class="mobile-link hover:text-paper-ink dark:hover:text-white">Ensino</a>
+          <a href="#cursos" class="mobile-link hover:text-paper-ink dark:hover:text-white">Cursos</a>
+          <a href="#habilidades" class="mobile-link hover:text-paper-ink dark:hover:text-white">Habilidades</a>
+          <a href="#contato" class="mobile-link hover:text-paper-ink dark:hover:text-white">Contato</a>
         </div>
       </div>
-    </div>
-
-    <!-- Barra de Progresso de Leitura -->
-    <div class="h-[2px] w-full bg-transparent">
-      <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-sky-400 via-[#d6c3a5] to-sky-300 transition-[width] duration-75"></div>
     </div>
   </header>
 
-  <main id="topo">
-    <!-- Hero Editorial Clean -->
-    <section class="mx-auto flex min-h-[84vh] max-w-6xl items-center px-5 py-16 sm:px-8 lg:py-24">
-      <div class="max-w-3xl">
-        <div class="reveal mb-6 inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white/75 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-sky-700 backdrop-blur-md dark:border-white/12 dark:bg-[#0b0f19]/70 dark:text-[#d6c3a5]">
-          <span class="h-1.5 w-1.5 rounded-full bg-sky-500 dark:bg-sky-400"></span>
-          UNICAMP • Ensino de Ciências &amp; Tecnologia
-        </div>
+  <!-- Área Principal: Folha A4 Centralizada -->
+  <div id="topo" class="print-wrapper px-3 py-6 sm:px-6 sm:py-10">
+    <main class="a4-sheet mx-auto rounded-[2px] px-6 py-9 sm:px-14 sm:py-14">
 
-        <h1 class="reveal font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.02em] text-slate-950 dark:text-white sm:text-6xl lg:text-[4.1rem]" style="transition-delay: 80ms;">
-          Rai Garcia Torres
-        </h1>
+      <!-- ============================================================
+           1. CABEÇALHO (\maketitle)
+           ============================================================ -->
+      <header class="border-b-2 border-paper-rule pb-6 dark:border-paper-darkRule">
+        <div class="flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-start">
+          <div class="min-w-0 flex-1">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-paper-muted dark:text-paper-darkMuted">
+              Curriculum Vitae
+            </p>
+            <h1 class="mt-1 text-3xl font-bold tracking-[-0.015em] text-paper-ink dark:text-paper-darkInk sm:text-[2.35rem] sm:leading-tight">
+              Rai Garcia Torres
+            </h1>
+            <p class="mt-1.5 text-[1.02rem] italic text-paper-muted dark:text-paper-darkMuted">
+              Doutorando em Ensino · Mestre em Ensino de Ciências e Matemática (UNICAMP) · Professor de Física
+            </p>
 
-        <p class="reveal mt-6 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg" style="transition-delay: 150ms;">
-          Doutorando e Mestre em Ensino de Ciências e Matemática (<strong class="font-semibold text-slate-900 dark:text-white">UNICAMP</strong>) • Licenciado em Física • Metodologias Ativas, Educação Ambiental Crítica e IA.
-        </p>
-
-        <!-- Linha divisória editorial -->
-        <div class="reveal my-8 h-[1px] w-24 bg-gradient-to-r from-sky-400 to-[#d6c3a5]" style="transition-delay: 200ms;"></div>
-
-        <!-- CTAs -->
-        <div class="reveal flex flex-wrap items-center gap-3.5" style="transition-delay: 240ms;">
-          <a
-            href="#biografia"
-            class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition hover:-translate-y-0.5 hover:bg-sky-600 dark:bg-white dark:text-slate-950 dark:shadow-white/10 dark:hover:bg-sky-200"
-          >
-            <span>Explorar Trajetória</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-
-          <a
-            href="raigarciatorres.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="obsidian-glass inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-slate-800 transition hover:-translate-y-0.5 hover:text-sky-600 dark:text-slate-200 dark:hover:text-white"
-          >
-            <svg class="h-4 w-4 text-sky-500 dark:text-[#d6c3a5]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-            </svg>
-            <span>Download Currículo (PDF)</span>
-          </a>
-        </div>
-
-        <!-- Destaques / Métricas em linha limpa -->
-        <div class="reveal mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4" style="transition-delay: 300ms;">
-          <div class="obsidian-glass rounded-2xl px-4 py-3.5">
-            <span class="block font-serif text-lg font-semibold text-slate-900 dark:text-white">+8 anos</span>
-            <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">Em sala de aula</span>
-          </div>
-          <div class="obsidian-glass rounded-2xl px-4 py-3.5">
-            <span class="block font-serif text-lg font-semibold text-slate-900 dark:text-white">UNICAMP</span>
-            <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">Lic., Mestrado &amp; Doutorado</span>
-          </div>
-          <div class="obsidian-glass rounded-2xl px-4 py-3.5">
-            <span class="block font-serif text-lg font-semibold text-slate-900 dark:text-white">UNIVESP</span>
-            <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">TI &amp; Ciência de Dados</span>
-          </div>
-          <div class="obsidian-glass rounded-2xl px-4 py-3.5">
-            <span class="block font-serif text-lg font-semibold text-slate-900 dark:text-white">Inglês B2</span>
-            <span class="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">Proficiência certificada</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção 1: Biografia -->
-    <section id="biografia" class="scroll-mt-24 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <div class="reveal mb-10">
-        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">01 • Perfil Acadêmico</span>
-        <h2 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-          Biografia
-        </h2>
-      </div>
-
-      <div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-        <!-- Card da Foto com Fallback Elegante -->
-        <div class="reveal lg:col-span-4">
-          <div class="obsidian-glass spotlight-card rounded-3xl p-3.5">
-            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-slate-200 via-sky-100 to-amber-50 dark:from-[#0d1424] dark:via-[#111c33] dark:to-[#1d1a16]">
-              <img
-                id="bio-photo"
-                src="../img/rai.jpeg"
-                alt="Retrato de Rai Garcia Torres"
-                class="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
-              />
-
-              <!-- Fallback automático caso a foto local não esteja disponível no preview -->
-              <div id="bio-photo-fallback" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center">
-                <div class="mb-4 flex h-24 w-24 items-center justify-center rounded-full border border-sky-400/30 bg-gradient-to-br from-sky-500/20 via-indigo-500/15 to-[#d6c3a5]/25 font-serif text-3xl font-semibold tracking-tight text-slate-900 shadow-lg backdrop-blur-md dark:text-[#d6c3a5]">
-                  RGT
-                </div>
-                <span class="font-serif text-base font-semibold text-slate-900 dark:text-white">Rai Garcia Torres</span>
-                <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">Física • Ensino • Tecnologia</span>
+            <!-- Metadados e Contatos separados por ponto médio (·) -->
+            <div class="mt-4 space-y-1.5 text-[13.5px] text-paper-ink dark:text-paper-darkInk">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>Ribeirão Preto, SP</span>
+                <span aria-hidden="true" class="text-paper-muted dark:text-paper-darkMuted">·</span>
+                <button
+                  type="button"
+                  data-copy-email
+                  title="Clique para copiar o e-mail"
+                  class="latex-link cursor-pointer font-mono text-[12.5px] text-paper-ink dark:text-paper-darkInk"
+                >
+                  raigarciatorres@outlook.com
+                </button>
+                <span aria-hidden="true" class="text-paper-muted dark:text-paper-darkMuted">·</span>
+                <a href="https://wa.me/5515997693102" target="_blank" rel="noopener noreferrer" class="latex-link font-mono text-[12.5px]">
+                  +55 15 99769-3102
+                </a>
               </div>
 
-              <!-- Selo de Status Acadêmico -->
-              <div class="absolute inset-x-3 bottom-3 rounded-2xl border border-white/60 bg-white/85 px-4 py-3 backdrop-blur-xl dark:border-white/12 dark:bg-[#080c16]/85">
-                <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <strong class="block text-xs font-semibold text-slate-900 dark:text-white">Doutorando em Ensino</strong>
-                    <span class="text-[11px] text-slate-500 dark:text-slate-400">UNICAMP • Sorocaba / Campinas, SP</span>
-                  </div>
-                  <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" title="Ativo em pesquisa e docência"></span>
-                </div>
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px] text-paper-muted dark:text-paper-darkMuted">
+                <a href="https://lattes.cnpq.br/1641463862771835" target="_blank" rel="noopener noreferrer" class="latex-link text-paper-ink dark:text-paper-darkInk">
+                  Lattes
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="https://linkedin.com/in/raigarciatorres" target="_blank" rel="noopener noreferrer" class="latex-link text-paper-ink dark:text-paper-darkInk">
+                  LinkedIn
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="https://github.com/raigarciatorres" target="_blank" rel="noopener noreferrer" class="latex-link text-paper-ink dark:text-paper-darkInk">
+                  GitHub
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="https://certs.duolingo.com/idvqpatjf0lqbfmc" target="_blank" rel="noopener noreferrer" class="latex-link text-paper-ink dark:text-paper-darkInk">
+                  Inglês B2 (Duolingo)
+                </a>
               </div>
             </div>
           </div>
+
+          <!-- Foto Opcional Discreta (3:4) — oculta-se graciosamente se o arquivo não carregar -->
+          <figure id="header-photo-box" class="shrink-0">
+            <img
+              id="header-photo"
+              src="../img/rai.jpeg"
+              alt="Retrato de Rai Garcia Torres"
+              class="h-28 w-[84px] rounded-[2px] border border-paper-hairline object-cover object-top grayscale-[18%] contrast-[1.03] dark:border-paper-darkHairline sm:h-32 sm:w-24"
+            />
+          </figure>
         </div>
+      </header>
 
-        <!-- Texto Biográfico & Credenciais -->
-        <div class="reveal obsidian-glass spotlight-card rounded-3xl p-7 sm:p-10 lg:col-span-8" style="transition-delay: 100ms;">
-          <div class="space-y-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            <p>
-              <strong class="font-semibold text-slate-900 dark:text-white">Rai Garcia Torres</strong> é Licenciado em Física (2013–2019), Mestre em Ensino de Ciências e Matemática (2023–2025) e Doutorando em Ensino pela <strong class="font-semibold text-slate-900 dark:text-white">UNICAMP</strong>, onde investiga formação colaborativa de professores de ciências e Educação Ambiental Crítica. Paralelamente, amplia sua formação tecnológica nos bacharelados em <strong class="font-semibold text-slate-900 dark:text-white">Tecnologia da Informação e Ciência de Dados</strong> pela <strong class="font-semibold text-slate-900 dark:text-white">UNIVESP</strong> (previsão de conclusão em 2027).
-            </p>
-            <p>
-              Com mais de 8 anos de experiência em sala de aula, atuou em instituições de destaque como <strong class="font-semibold text-slate-900 dark:text-white">SENAC, CESCON, Escola Ápice e PROCEU</strong>, lecionando Física, Matemática e Química do Ensino Fundamental e Pré-Vestibular ao Ensino Médio Técnico.
-            </p>
-            <p>
-              Sua prática pedagógica articula metodologias ativas, experimentação científica e tecnologias educacionais — abrangendo Inteligência Artificial, programação web, hardware, Arduino e eletrônica. Também possui experiência na escrita de material didático, organização de olimpíadas de Física e Astronomia e coordenação de feiras de ciências.
-            </p>
-          </div>
-
-          <!-- Credenciais -->
-          <div class="mt-8 flex flex-wrap gap-2.5 border-t border-black/[0.06] pt-6 dark:border-white/[0.08]">
-            <span class="rounded-full border border-black/10 bg-black/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-200">
-              Doutorando • UNICAMP
-            </span>
-            <span class="rounded-full border border-black/10 bg-black/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-200">
-              Mestre • UNICAMP
-            </span>
-            <span class="rounded-full border border-black/10 bg-black/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-200">
-              Lic. Física • UNICAMP
-            </span>
-            <span class="rounded-full border border-black/10 bg-black/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-200">
-              TI &amp; Ciência de Dados • UNIVESP
-            </span>
-            <a
-              href="https://certs.duolingo.com/idvqpatjf0lqbfmc"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-500 hover:text-white dark:border-sky-400/35 dark:bg-sky-400/10 dark:text-sky-300 dark:hover:bg-sky-400 dark:hover:text-slate-950"
-            >
-              <span>Inglês B2 (Certificado)</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção 2: Trajetória Unificada (Experiência | Formação | Habilidades) -->
-    <section id="trajetoria" class="scroll-mt-24 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <!-- Âncoras compatíveis com o site original -->
-      <div id="experiencia" class="scroll-mt-28"></div>
-      <div id="formacao" class="scroll-mt-28"></div>
-
-      <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">02 • Percurso</span>
-          <h2 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-            Trajetória &amp; Competências
-          </h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
-            Experiência docente, formação acadêmica e repertório técnico-pedagógico.
+      <!-- ============================================================
+           2. PERFIL ACADÊMICO
+           ============================================================ -->
+      <section id="perfil" class="scroll-mt-16 pt-8">
+        <h2 class="latex-section-title">Perfil Acadêmico</h2>
+        <div class="space-y-3 text-justify text-[15.5px] leading-[1.65] text-paper-ink dark:text-paper-darkInk">
+          <p>
+            Doutorando em Ensino e Mestre em Ensino de Ciências e Matemática pela Universidade Estadual de Campinas (UNICAMP, 2023–2025), com Licenciatura em Física pela mesma instituição (2013–2019). Atualmente cursa Bacharelado em Ciência de Dados e Bacharelado em Tecnologia da Informação pela Universidade Virtual do Estado de São Paulo (UNIVESP, previsão de conclusão em 2027), articulando a formação em ensino de ciências com fundamentos de computação e análise de dados.
+          </p>
+          <p>
+            Possui mais de oito anos de experiência docente em instituições como SENAC, CESCON, Escola Ápice e PROCEU, atuando no Ensino Fundamental, Ensino Médio, Ensino Médio Técnico e Pré-Vestibular nas disciplinas de Física, Matemática, Química e Tecnologia da Informação. Sua prática pedagógica e pesquisa integram metodologias ativas, experimentação científica, programação, Arduino, eletrônica e o uso ético e crítico da Inteligência Artificial na educação científica.
           </p>
         </div>
+      </section>
 
-        <!-- Abas Interativas Deslizantes -->
-        <div id="trajectory-tabs" class="relative inline-flex flex-wrap rounded-2xl border border-black/10 bg-black/[0.04] p-1.5 backdrop-blur-md dark:border-white/10 dark:bg-white/[0.05]">
-          <div id="trajectory-indicator" class="pointer-events-none absolute left-0 top-0 rounded-xl bg-white shadow-sm transition-all duration-300 ease-out dark:bg-white/15"></div>
-          <button type="button" data-tab="experiencia" class="trajectory-tab relative z-10 rounded-xl px-4 py-2 text-xs font-semibold text-slate-900 transition-colors dark:text-white sm:text-sm">
-            Experiência Profissional
-          </button>
-          <button type="button" data-tab="formacao" class="trajectory-tab relative z-10 rounded-xl px-4 py-2 text-xs font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white sm:text-sm">
-            Formação Acadêmica
-          </button>
-          <button type="button" data-tab="habilidades" class="trajectory-tab relative z-10 rounded-xl px-4 py-2 text-xs font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white sm:text-sm">
-            Habilidades
-          </button>
-        </div>
-      </div>
-
-      <!-- Painel Dinâmico da Trajetória -->
-      <div id="trajectory-panel" class="reveal obsidian-glass tab-panel-fade mt-8 rounded-3xl p-6 sm:p-10">
-        <!-- Preenchido dinamicamente via JavaScript -->
-      </div>
-    </section>
-
-    <!-- Seção 3: Publicações e Eventos Acadêmicos -->
-    <section id="publicacoes" class="scroll-mt-24 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">03 • Produção Científica</span>
-          <h2 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-            Publicações &amp; Eventos Acadêmicos
-          </h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
-            Apresentações científicas, ética em IA, integridade em pesquisa e congressos.
-          </p>
-        </div>
-
-        <!-- Filtros Interativos com Contagem Dinâmica -->
-        <div id="pub-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar publicações">
-          <button type="button" data-pub-filter="all" data-active="true" class="filter-pill rounded-full border border-black/10 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:text-slate-300">
-            Todos (<span data-count="all">5</span>)
-          </button>
-          <button type="button" data-pub-filter="apresentacao" data-active="false" class="filter-pill rounded-full border border-black/10 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:text-slate-300">
-            Apresentações (<span data-count="apresentacao">3</span>)
-          </button>
-          <button type="button" data-pub-filter="doi" data-active="false" class="filter-pill rounded-full border border-black/10 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:text-slate-300">
-            Com DOI (<span data-count="doi">2</span>)
-          </button>
-          <button type="button" data-pub-filter="participacao" data-active="false" class="filter-pill rounded-full border border-black/10 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:text-slate-300">
-            Participações (<span data-count="participacao">2</span>)
-          </button>
-        </div>
-      </div>
-
-      <!-- Lista de Publicações -->
-      <div id="publications-grid" class="reveal mt-8 space-y-4">
-        <!-- Renderizado via JS -->
-      </div>
-    </section>
-
-    <!-- Seção 4: Cursos e Certificações -->
-    <section id="cursos" class="scroll-mt-24 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">04 • Formação Continuada</span>
-          <h2 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-            Cursos &amp; Certificações
-          </h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
-            Design instrucional, produção editorial, IA responsável e políticas públicas.
-          </p>
-        </div>
-
-        <!-- Filtros de Cursos -->
-        <div id="course-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar cursos">
-          <button type="button" data-course-filter="all" data-active="true" class="filter-pill rounded-full border border-black/10 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:text-slate-300">
-            Todos (7)
-          </button>
-          <button type="button" data-course-filter="andamento" data-active="false" class="filter-pill rounded-full border border-black/10 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:text-slate-300">
-            Em andamento (3)
-          </button>
-          <button type="button" data-course-filter="concluido" data-active="false" class="filter-pill rounded-full border border-black/10 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:text-slate-300">
-            Concluídos (4)
-          </button>
-        </div>
-      </div>
-
-      <!-- Grid 2 Colunas de Cursos -->
-      <div id="courses-grid" class="reveal mt-8 grid gap-4 md:grid-cols-2">
-        <!-- Renderizado via JS -->
-      </div>
-    </section>
-
-    <!-- Seção 5: Ensino -->
-    <section id="ensino" class="scroll-mt-24 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <div class="reveal mb-10 max-w-2xl">
-        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">05 • Atuação Docente</span>
-        <h2 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-          Áreas de Ensino
-        </h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
-          Integração entre rigor conceitual, experimentação e tecnologia em sala de aula.
-        </p>
-      </div>
-
-      <div class="reveal grid gap-5 md:grid-cols-3">
-        <!-- Física -->
-        <article class="obsidian-glass spotlight-card rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1">
-          <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-500/25 bg-sky-500/10 text-sky-600 dark:text-sky-400">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <circle cx="12" cy="12" r="2.2" />
-              <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)" />
-              <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)" />
-              <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(90 12 12)" />
-            </svg>
-          </div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#d6c3a5]">Fundamental, Médio e Técnico</span>
-          <h3 class="mt-1.5 font-serif text-2xl font-semibold text-slate-900 dark:text-white">Física</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Ensino voltado a metodologias ativas e experimentação, aliado à produção de materiais didáticos e organização de olimpíadas de Física e Astronomia.
-          </p>
-        </article>
-
-        <!-- Matemática -->
-        <article class="obsidian-glass spotlight-card rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1">
-          <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-amber-700 dark:border-[#d6c3a5]/30 dark:bg-[#d6c3a5]/10 dark:text-[#d6c3a5]">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 15l4-5 4 3 6-8" />
-            </svg>
-          </div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#d6c3a5]">Fundamental, Médio e Pré-Vestibular</span>
-          <h3 class="mt-1.5 font-serif text-2xl font-semibold text-slate-900 dark:text-white">Matemática</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Atuação em diferentes níveis conectando raciocínio lógico, modelagem de problemas reais e recursos digitais para aprendizagem significativa.
-          </p>
-        </article>
-
-        <!-- Tecnologia da Informação -->
-        <article class="obsidian-glass spotlight-card rounded-3xl p-7 transition-transform duration-300 hover:-translate-y-1">
-          <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-            </svg>
-          </div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#d6c3a5]">Ensino Médio Técnico</span>
-          <h3 class="mt-1.5 font-serif text-2xl font-semibold text-slate-900 dark:text-white">Tecnologia da Informação</h3>
-          <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Programação web, hardware, Arduino e eletrônica em projetos práticos e interdisciplinares que aproximam a teoria de aplicações reais.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Banner de Currículo (PDF) -->
-    <section id="curriculo" class="scroll-mt-24 mx-auto max-w-6xl px-5 py-8 sm:px-8">
-      <div class="reveal obsidian-glass spotlight-card flex flex-col items-start justify-between gap-6 rounded-3xl p-8 sm:flex-row sm:items-center sm:p-10">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-[#d6c3a5]">Documentação Completa</span>
-          <h2 class="mt-1.5 font-serif text-2xl font-semibold text-slate-950 dark:text-white sm:text-3xl">
-            Currículo Completo em PDF
-          </h2>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-            Versão diagramada pronta para consulta acadêmica, bancas ou processos seletivos.
-          </p>
-        </div>
-
-        <a
-          href="raigarciatorres.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-600 dark:bg-white dark:text-slate-950 dark:hover:bg-sky-200"
-        >
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-          </svg>
-          <span>Download Currículo (PDF)</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Seção 6: Contato -->
-    <section id="contato" class="scroll-mt-24 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
-      <div class="reveal mb-10">
-        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-600 dark:text-sky-400">06 • Diálogo</span>
-        <h2 class="mt-2 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-          Contato &amp; Colaborações
-        </h2>
-        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
-          Entre em contato para projetos educacionais, pesquisa, palestras ou informações acadêmicas.
-        </p>
-      </div>
-
-      <div class="reveal grid gap-6 lg:grid-cols-12">
-        <!-- Formulário WhatsApp -->
-        <div class="obsidian-glass rounded-3xl p-7 sm:p-9 lg:col-span-7">
-          <form id="contact-form" class="space-y-5">
+      <!-- ============================================================
+           3. FORMAÇÃO ACADÊMICA (2 COLUNAS CLÁSSICAS)
+           ============================================================ -->
+      <section id="formacao" class="scroll-mt-16 pt-9">
+        <h2 class="latex-section-title">Formação Acadêmica</h2>
+        <div class="space-y-4">
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              2026 – atual
+            </div>
             <div>
-              <label for="contact-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">Doutorado em Ensino</h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">
+                Universidade Estadual de Campinas (UNICAMP), Campinas, SP.
+              </p>
+            </div>
+          </article>
+
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              2023 – 2025
+            </div>
+            <div>
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">Mestrado em Ensino de Ciências e Matemática</h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">
+                Universidade Estadual de Campinas (UNICAMP), Campinas, SP.
+              </p>
+            </div>
+          </article>
+
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              2024 – 2027 (prev.)
+            </div>
+            <div>
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">
+                Bacharelado em Ciência de Dados &amp; Bacharelado em Tecnologia da Informação
+              </h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">
+                Universidade Virtual do Estado de São Paulo (UNIVESP), Sorocaba, SP.
+              </p>
+            </div>
+          </article>
+
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              2013 – 2019
+            </div>
+            <div>
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">Licenciatura em Física</h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">
+                Universidade Estadual de Campinas (UNICAMP), Campinas, SP.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4. EXPERIÊNCIA PROFISSIONAL (2 COLUNAS + ITEMIZE LATEX)
+           ============================================================ -->
+      <section id="experiencia" class="scroll-mt-16 pt-9">
+        <h2 class="latex-section-title">Experiência Profissional</h2>
+        <div class="space-y-5">
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              Jan 2020 – Jan 2023
+            </div>
+            <div>
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">Professor de Física</h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">
+                SENAC, Sorocaba, SP — Ensino Médio Técnico em Informática
+              </p>
+              <ul class="latex-itemize text-[15px] text-paper-ink dark:text-paper-darkInk">
+                <li>Aulas de TI (programação web e hardware);</li>
+                <li>Escrita de Material Didático para professores de Física;</li>
+                <li>Organização de olimpíadas de Física e Astronomia;</li>
+                <li>Organização de Feira de Ciências;</li>
+                <li>Aulas de Arduino (eletrônica).</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              2016; 2018
+            </div>
+            <div>
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">Professor de Física</h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">CESCON, Campinas, SP</p>
+              <p class="mt-0.5 text-[15px]">Aulas para alunos do Ensino Fundamental.</p>
+            </div>
+          </article>
+
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              Ago – Dez 2017
+            </div>
+            <div>
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">Professor de Física, Matemática e Química</h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">Escola Ápice, Campinas, SP</p>
+              <p class="mt-0.5 text-[15px]">Aulas para alunos do Ensino Médio regular.</p>
+            </div>
+          </article>
+
+          <article class="cv-entry grid gap-1 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">
+              Jan – Dez 2015
+            </div>
+            <div>
+              <h3 class="font-semibold text-paper-ink dark:text-paper-darkInk">Professor de Física e Matemática</h3>
+              <p class="italic text-paper-muted dark:text-paper-darkMuted">PROCEU, Campinas, SP</p>
+              <p class="mt-0.5 text-[15px]">Aulas para alunos do Pré-Vestibular.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           5. PUBLICAÇÕES E EVENTOS ACADÊMICOS (BIBLIOGRAFIA [1]..[5])
+           ============================================================ -->
+      <section id="publicacoes" class="scroll-mt-16 pt-9">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-paper-rule pb-1.5 dark:border-paper-darkRule">
+          <h2 class="text-[1.18rem] font-semibold tracking-[0.06em]" style="font-variant: small-caps;">
+            Publicações e Eventos Acadêmicos
+          </h2>
+
+          <!-- Filtro Minimalista (oculto na impressão) -->
+          <div class="no-print flex flex-wrap gap-1 pb-0.5" role="group" aria-label="Filtrar publicações">
+            <button type="button" data-pub-filter="all" data-active="true" class="latex-filter rounded-[2px] border border-paper-hairline px-2 py-0.5 font-mono text-[11px] text-paper-muted transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkMuted">
+              Todos
+            </button>
+            <button type="button" data-pub-filter="apresentacao" data-active="false" class="latex-filter rounded-[2px] border border-paper-hairline px-2 py-0.5 font-mono text-[11px] text-paper-muted transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkMuted">
+              Apresentações &amp; DOIs
+            </button>
+            <button type="button" data-pub-filter="congresso" data-active="false" class="latex-filter rounded-[2px] border border-paper-hairline px-2 py-0.5 font-mono text-[11px] text-paper-muted transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkMuted">
+              Congressos
+            </button>
+          </div>
+        </div>
+
+        <ol class="mt-4 space-y-4">
+          <!-- [1] -->
+          <li class="pub-item cv-entry grid grid-cols-[34px_1fr] gap-2 text-[15px]" data-pub-cat="apresentacao">
+            <span class="tabular-dates font-mono text-[12.5px] leading-6 text-paper-muted dark:text-paper-darkMuted">[1]</span>
+            <div>
+              <p>
+                <span class="font-semibold">Torres, R. G.</span> (2025).
+                <em>Menção Honrosa — IV Congresso Brasileiro On-line de Ensino, Pesquisa e Extensão (ENSIPEX)</em>.
+                Apresentação de Pôster, Janeiro 2025.
+              </p>
+              <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px] text-paper-muted dark:text-paper-darkMuted">
+                <a href="https://doi.org/10.51189/iv-ensipex/48037" target="_blank" rel="noopener noreferrer" class="latex-link text-paper-ink dark:text-paper-darkInk">
+                  DOI: 10.51189/iv-ensipex/48037
+                </a>
+                <a href="https://ime.events/certificado/download/QU964-HGC66-KQ0DH-8N3HQ" target="_blank" rel="noopener noreferrer" class="latex-link text-paper-ink dark:text-paper-darkInk">
+                  Certificado
+                </a>
+                <button
+                  type="button"
+                  data-bibtex="ensipex2025"
+                  class="no-print rounded-[2px] border border-paper-hairline px-1.5 py-0.5 text-[10.5px] text-paper-ink transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkInk dark:hover:border-paper-darkRule"
+                >
+                  BibTeX
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- [2] -->
+          <li class="pub-item cv-entry grid grid-cols-[34px_1fr] gap-2 text-[15px]" data-pub-cat="apresentacao">
+            <span class="tabular-dates font-mono text-[12.5px] leading-6 text-paper-muted dark:text-paper-darkMuted">[2]</span>
+            <div>
+              <p>
+                <span class="font-semibold">Torres, R. G.</span> (2024).
+                <em>VII Brazilian Meeting on Research Integrity, Science Ethics, and Publication (VII BRISPE)</em>.
+                Apresentação Oral — UFRJ, Dezembro 2024.
+              </p>
+              <div class="no-print mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px]">
+                <button
+                  type="button"
+                  data-bibtex="brispe2024"
+                  class="rounded-[2px] border border-paper-hairline px-1.5 py-0.5 text-[10.5px] text-paper-ink transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkInk dark:hover:border-paper-darkRule"
+                >
+                  BibTeX
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- [3] -->
+          <li class="pub-item cv-entry grid grid-cols-[34px_1fr] gap-2 text-[15px]" data-pub-cat="apresentacao">
+            <span class="tabular-dates font-mono text-[12.5px] leading-6 text-paper-muted dark:text-paper-darkMuted">[3]</span>
+            <div>
+              <p>
+                <span class="font-semibold">Torres, R. G.</span> (2024).
+                <em>1st Latin American Conference on Ethics in Artificial Intelligence (LAAI-Ethics)</em>.
+                Apresentação Oral — UFF, Novembro 2024.
+              </p>
+              <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11.5px] text-paper-muted dark:text-paper-darkMuted">
+                <a href="http://dx.doi.org/10.5753/laai-ethics.2024.32450" target="_blank" rel="noopener noreferrer" class="latex-link text-paper-ink dark:text-paper-darkInk">
+                  DOI: 10.5753/laai-ethics.2024.32450
+                </a>
+                <button
+                  type="button"
+                  data-bibtex="laai2024"
+                  class="no-print rounded-[2px] border border-paper-hairline px-1.5 py-0.5 text-[10.5px] text-paper-ink transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkInk dark:hover:border-paper-darkRule"
+                >
+                  BibTeX
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- [4] -->
+          <li class="pub-item cv-entry grid grid-cols-[34px_1fr] gap-2 text-[15px]" data-pub-cat="congresso">
+            <span class="tabular-dates font-mono text-[12.5px] leading-6 text-paper-muted dark:text-paper-darkMuted">[4]</span>
+            <div>
+              <p>
+                <span class="font-semibold">Torres, R. G.</span> (2024).
+                <em>5º Congresso de Inteligência Artificial da PUC-SP</em>.
+                Participante, Novembro 2024.
+              </p>
+            </div>
+          </li>
+
+          <!-- [5] -->
+          <li class="pub-item cv-entry grid grid-cols-[34px_1fr] gap-2 text-[15px]" data-pub-cat="congresso">
+            <span class="tabular-dates font-mono text-[12.5px] leading-6 text-paper-muted dark:text-paper-darkMuted">[5]</span>
+            <div>
+              <p>
+                <span class="font-semibold">Torres, R. G.</span> (2023).
+                <em>4º Congresso de Inteligência Artificial da PUC-SP</em>.
+                Participante, Novembro 2023.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============================================================
+           6. ÁREAS DE ENSINO (AMBIENTE DESCRIPTION LATEX)
+           ============================================================ -->
+      <section id="ensino" class="scroll-mt-16 pt-9">
+        <h2 class="latex-section-title">Áreas de Ensino</h2>
+        <dl class="space-y-3 text-[15px] leading-[1.62]">
+          <div class="cv-entry">
+            <dt class="inline font-semibold text-paper-ink dark:text-paper-darkInk">
+              Física <span class="font-normal italic text-paper-muted dark:text-paper-darkMuted">(Ensino Fundamental, Médio e Técnico)</span>:
+            </dt>
+            <dd class="inline">
+              Metodologias ativas, experimentação, elaboração de materiais didáticos e organização de olimpíadas de Física e Astronomia.
+            </dd>
+          </div>
+
+          <div class="cv-entry">
+            <dt class="inline font-semibold text-paper-ink dark:text-paper-darkInk">
+              Matemática <span class="font-normal italic text-paper-muted dark:text-paper-darkMuted">(Ensino Fundamental, Médio e Pré-Vestibular)</span>:
+            </dt>
+            <dd class="inline">
+              Integração entre fundamentos matemáticos, aplicações práticas e tecnologias educacionais.
+            </dd>
+          </div>
+
+          <div class="cv-entry">
+            <dt class="inline font-semibold text-paper-ink dark:text-paper-darkInk">
+              Tecnologia da Informação <span class="font-normal italic text-paper-muted dark:text-paper-darkMuted">(Ensino Médio Técnico)</span>:
+            </dt>
+            <dd class="inline">
+              Programação web, hardware, Arduino e eletrônica com abordagem prática e interdisciplinar.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ============================================================
+           7. CURSOS E CERTIFICAÇÕES (2 COLUNAS + FILTRO DISCRETO)
+           ============================================================ -->
+      <section id="cursos" class="scroll-mt-16 pt-9">
+        <div class="flex flex-wrap items-end justify-between gap-2 border-b border-paper-rule pb-1.5 dark:border-paper-darkRule">
+          <h2 class="text-[1.18rem] font-semibold tracking-[0.06em]" style="font-variant: small-caps;">
+            Cursos e Certificações
+          </h2>
+
+          <div class="no-print flex flex-wrap gap-1 pb-0.5" role="group" aria-label="Filtrar cursos">
+            <button type="button" data-course-filter="all" data-active="true" class="latex-filter rounded-[2px] border border-paper-hairline px-2 py-0.5 font-mono text-[11px] text-paper-muted transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkMuted">
+              Todos
+            </button>
+            <button type="button" data-course-filter="andamento" data-active="false" class="latex-filter rounded-[2px] border border-paper-hairline px-2 py-0.5 font-mono text-[11px] text-paper-muted transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkMuted">
+              Em andamento
+            </button>
+            <button type="button" data-course-filter="concluido" data-active="false" class="latex-filter rounded-[2px] border border-paper-hairline px-2 py-0.5 font-mono text-[11px] text-paper-muted transition hover:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkMuted">
+              Concluídos
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-3 text-[15px]">
+          <article class="course-item cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5" data-course-status="andamento">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">Em andamento</div>
+            <div>
+              <span class="font-semibold">Fundamentos e aplicativos de design instrucional</span> —
+              <span class="italic text-paper-muted dark:text-paper-darkMuted">University of Illinois</span>.
+            </div>
+          </article>
+
+          <article class="course-item cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5" data-course-status="andamento">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">Em andamento</div>
+            <div>
+              <span class="font-semibold">Design Instrucional e Tecnologia com Articulate Storyline 360</span> —
+              <span class="italic text-paper-muted dark:text-paper-darkMuted">EVG</span>.
+            </div>
+          </article>
+
+          <article class="course-item cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5" data-course-status="andamento">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">Em andamento</div>
+            <div>
+              <span class="font-semibold">Produção Editorial</span> —
+              <span class="italic text-paper-muted dark:text-paper-darkMuted">Universidade do Livro</span>.
+            </div>
+          </article>
+
+          <article class="course-item cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5" data-course-status="concluido">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">2024</div>
+            <div>
+              <span class="font-semibold">Research Academy Scopus AI: Conteúdo confiável com ajuda de IA responsável</span> —
+              <span class="italic text-paper-muted dark:text-paper-darkMuted">ELSEVIER Research Academy</span>.
+            </div>
+          </article>
+
+          <article class="course-item cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5" data-course-status="concluido">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">2024</div>
+            <div>
+              <span class="font-semibold">Progress Toward Gender Equality in Research and Innovation (2024 Review)</span> —
+              <span class="italic text-paper-muted dark:text-paper-darkMuted">ELSEVIER Research Academy</span>.
+            </div>
+          </article>
+
+          <article class="course-item cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5" data-course-status="concluido">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">Out 2022</div>
+            <div>
+              <span class="font-semibold">Gestão de Projetos Educacionais</span> —
+              <span class="italic text-paper-muted dark:text-paper-darkMuted">Escola Nacional de Administração Pública (Enap)</span>.
+            </div>
+          </article>
+
+          <article class="course-item cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5" data-course-status="concluido">
+            <div class="tabular-dates font-mono text-[12px] leading-6 text-paper-muted dark:text-paper-darkMuted">Jun 2022</div>
+            <div>
+              <span class="font-semibold">Políticas Públicas de Educação</span> —
+              <span class="italic text-paper-muted dark:text-paper-darkMuted">Escola Nacional de Administração Pública (Enap)</span>.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           8. HABILIDADES E IDIOMAS (ESTILO TABULAR LATEX)
+           ============================================================ -->
+      <section id="habilidades" class="scroll-mt-16 pt-9">
+        <h2 class="latex-section-title">Habilidades e Idiomas</h2>
+        <div class="space-y-2.5 text-[15px]">
+          <div class="cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="font-semibold text-paper-ink dark:text-paper-darkInk">Competências Técnicas</div>
+            <div>
+              Metodologias Ativas, Inteligência Artificial, Experimentação, Computação, Programação Web, Arduino, Hardware.
+            </div>
+          </div>
+
+          <div class="cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="font-semibold text-paper-ink dark:text-paper-darkInk">Soft Skills</div>
+            <div>
+              Proatividade, Autodidata, Criatividade, Organização, Sensibilidade Cultural, Consciência Social.
+            </div>
+          </div>
+
+          <div class="cv-entry grid gap-0.5 sm:grid-cols-[152px_1fr] sm:gap-5">
+            <div class="font-semibold text-paper-ink dark:text-paper-darkInk">Idiomas</div>
+            <div>
+              Português (Nativo); Inglês (Intermediário Superior — B2,
+              <a href="https://certs.duolingo.com/idvqpatjf0lqbfmc" target="_blank" rel="noopener noreferrer" class="latex-link">
+                certificado Duolingo English Test
+              </a>).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           9. CONTATO (OCULTO NA IMPRESSÃO / PDF)
+           ============================================================ -->
+      <section id="contato" class="no-print scroll-mt-16 pt-10">
+        <h2 class="latex-section-title">Contato</h2>
+        <div class="grid gap-8 md:grid-cols-12">
+          <!-- Formulário Ultra-Clean para WhatsApp -->
+          <form id="contact-form" class="space-y-4 md:col-span-7">
+            <div>
+              <label for="contact-name" class="mb-1 block font-mono text-[11px] uppercase tracking-wider text-paper-muted dark:text-paper-darkMuted">
                 Nome *
               </label>
               <input
                 type="text"
                 id="contact-name"
                 name="name"
-                placeholder="Seu nome completo"
                 required
-                class="w-full rounded-xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-white/12 dark:bg-[#05070c]/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-sky-400"
+                placeholder="Seu nome completo"
+                class="w-full rounded-[2px] border border-paper-hairline bg-transparent px-3 py-2 text-[15px] text-paper-ink outline-none transition focus:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkInk dark:focus:border-paper-darkRule"
               />
             </div>
 
             <div>
-              <label for="contact-message" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+              <label for="contact-message" class="mb-1 block font-mono text-[11px] uppercase tracking-wider text-paper-muted dark:text-paper-darkMuted">
                 Mensagem *
               </label>
               <textarea
                 id="contact-message"
                 name="message"
-                rows="5"
-                placeholder="Escreva sua mensagem ou proposta de colaboração..."
+                rows="4"
                 required
-                class="w-full resize-y rounded-xl border border-black/10 bg-white/80 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 dark:border-white/12 dark:bg-[#05070c]/80 dark:text-white dark:placeholder-slate-500 dark:focus:border-sky-400"
+                placeholder="Escreva sua mensagem, convite ou proposta de colaboração..."
+                class="w-full resize-y rounded-[2px] border border-paper-hairline bg-transparent px-3 py-2 text-[15px] text-paper-ink outline-none transition focus:border-paper-ink dark:border-paper-darkHairline dark:text-paper-darkInk dark:focus:border-paper-darkRule"
               ></textarea>
             </div>
 
             <button
               type="submit"
-              class="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:-translate-y-0.5 hover:bg-emerald-500"
+              class="inline-flex items-center gap-2 rounded-[2px] border border-paper-ink bg-paper-ink px-4 py-2 font-mono text-xs text-white transition hover:opacity-85 dark:border-paper-darkInk dark:bg-paper-darkInk dark:text-paper-darkDesk"
             >
-              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.078c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375h.578c.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.422 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.484.219.563.344.078.125.078.734-.172 1.438z" />
-              </svg>
-              <span>Enviar via WhatsApp</span>
+              <span>Enviar mensagem via WhatsApp</span>
+              <span aria-hidden="true">→</span>
             </button>
           </form>
-        </div>
 
-        <!-- Informações de Contato & Redes -->
-        <div class="obsidian-glass flex flex-col justify-between rounded-3xl p-7 sm:p-9 lg:col-span-5">
-          <div>
-            <h3 class="font-serif text-2xl font-semibold text-slate-900 dark:text-white">
-              Informações Diretas
-            </h3>
-
-            <div class="mt-6 space-y-4">
-              <!-- E-mail com botão de copiar -->
-              <div class="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-black/[0.02] p-3.5 dark:border-white/[0.08] dark:bg-white/[0.03]">
-                <div class="min-w-0">
-                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">E-mail</span>
-                  <span id="email-text" class="block truncate text-sm font-medium text-slate-900 dark:text-slate-100">raigarciatorres@outlook.com</span>
-                </div>
+          <!-- Informações Diretas -->
+          <div class="space-y-3 border-t border-paper-hairline pt-5 text-[14.5px] dark:border-paper-darkHairline md:col-span-5 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+            <div>
+              <span class="block font-mono text-[10.5px] uppercase tracking-wider text-paper-muted dark:text-paper-darkMuted">E-mail</span>
+              <div class="mt-0.5 flex items-center gap-2">
+                <span class="font-mono text-[12.5px]">raigarciatorres@outlook.com</span>
                 <button
-                  id="copy-email-btn"
                   type="button"
-                  aria-label="Copiar e-mail"
-                  class="shrink-0 rounded-xl border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:border-sky-400 hover:text-sky-600 dark:border-white/12 dark:bg-white/[0.07] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-300"
+                  data-copy-email
+                  class="rounded-[2px] border border-paper-hairline px-1.5 py-0.5 font-mono text-[10.5px] text-paper-muted transition hover:border-paper-ink hover:text-paper-ink dark:border-paper-darkHairline dark:text-paper-darkMuted dark:hover:border-paper-darkRule dark:hover:text-paper-darkInk"
                 >
                   Copiar
                 </button>
               </div>
-
-              <!-- Telefone -->
-              <div class="rounded-2xl border border-black/[0.06] bg-black/[0.02] p-3.5 dark:border-white/[0.08] dark:bg-white/[0.03]">
-                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Telefone / WhatsApp</span>
-                <a href="https://wa.me/5515997693102" target="_blank" rel="noopener noreferrer" class="mt-0.5 block text-sm font-medium text-slate-900 transition hover:text-sky-600 dark:text-slate-100 dark:hover:text-sky-400">
-                  +55 15 997 693 102
-                </a>
-              </div>
-
-              <!-- Localização -->
-              <div class="rounded-2xl border border-black/[0.06] bg-black/[0.02] p-3.5 dark:border-white/[0.08] dark:bg-white/[0.03]">
-                <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Localização</span>
-                <span class="mt-0.5 block text-sm font-medium text-slate-900 dark:text-slate-100">Sorocaba, SP — Brasil</span>
-              </div>
             </div>
-          </div>
 
-          <!-- Redes Acadêmicas e Profissionais -->
-          <div class="mt-8 border-t border-black/[0.06] pt-6 dark:border-white/[0.08]">
-            <span class="mb-3 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Perfis &amp; Repositórios
-            </span>
-            <div class="grid grid-cols-2 gap-2.5">
-              <a
-                href="https://linkedin.com/in/raigarciatorres"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between rounded-xl border border-black/10 bg-white/70 px-3.5 py-2.5 text-xs font-medium text-slate-800 transition hover:border-sky-400 hover:text-sky-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-white"
-              >
-                <span>LinkedIn</span>
-                <span aria-hidden="true">↗</span>
+            <div>
+              <span class="block font-mono text-[10.5px] uppercase tracking-wider text-paper-muted dark:text-paper-darkMuted">Telefone / WhatsApp</span>
+              <a href="https://wa.me/5515997693102" target="_blank" rel="noopener noreferrer" class="latex-link font-mono text-[12.5px]">
+                +55 15 99769-3102
               </a>
-              <a
-                href="https://github.com/raigarciatorres"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between rounded-xl border border-black/10 bg-white/70 px-3.5 py-2.5 text-xs font-medium text-slate-800 transition hover:border-sky-400 hover:text-sky-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-white"
-              >
-                <span>GitHub</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href="https://lattes.cnpq.br/1641463862771835"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between rounded-xl border border-black/10 bg-white/70 px-3.5 py-2.5 text-xs font-medium text-slate-800 transition hover:border-sky-400 hover:text-sky-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-white"
-              >
-                <span>Currículo Lattes</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <a
-                href="https://www.instagram.com/prof.raitorres/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between rounded-xl border border-black/10 bg-white/70 px-3.5 py-2.5 text-xs font-medium text-slate-800 transition hover:border-sky-400 hover:text-sky-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-white"
-              >
-                <span>Instagram</span>
-                <span aria-hidden="true">↗</span>
-              </a>
+            </div>
+
+            <div>
+              <span class="block font-mono text-[10.5px] uppercase tracking-wider text-paper-muted dark:text-paper-darkMuted">Localização</span>
+              <span>Sorocaba / Campinas, SP — Brasil</span>
+            </div>
+
+            <div class="pt-1">
+              <span class="block font-mono text-[10.5px] uppercase tracking-wider text-paper-muted dark:text-paper-darkMuted">Links Acadêmicos</span>
+              <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[12px]">
+                <a href="https://lattes.cnpq.br/1641463862771835" target="_blank" rel="noopener noreferrer" class="latex-link">Lattes</a>
+                <a href="https://linkedin.com/in/raigarciatorres" target="_blank" rel="noopener noreferrer" class="latex-link">LinkedIn</a>
+                <a href="https://github.com/raigarciatorres" target="_blank" rel="noopener noreferrer" class="latex-link">GitHub</a>
+                <a href="raigarciatorres.pdf" target="_blank" rel="noopener noreferrer" class="latex-link">CV (PDF)</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!-- Rodapé Editorial -->
-  <footer class="border-t border-black/[0.06] bg-[#f6f5f2]/80 backdrop-blur-xl transition-colors dark:border-white/[0.07] dark:bg-[#05070c]/80">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-9 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:px-8">
-      <p>© 2026 Rai Garcia Torres. Todos os direitos reservados.</p>
-      <div class="flex flex-wrap items-center gap-5">
-        <a href="https://lattes.cnpq.br/1641463862771835" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-900 dark:hover:text-white">Lattes</a>
-        <a href="https://linkedin.com/in/raigarciatorres" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-900 dark:hover:text-white">LinkedIn</a>
-        <a href="https://github.com/raigarciatorres" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-900 dark:hover:text-white">GitHub</a>
-        <a href="https://www.instagram.com/prof.raitorres/" target="_blank" rel="noopener noreferrer" class="transition hover:text-slate-900 dark:hover:text-white">Instagram</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- HUD Minimalista: Observatório 3D (Canto Inferior Esquerdo) -->
-  <div class="fixed bottom-4 left-4 z-40 sm:bottom-5 sm:left-5">
-    <div class="obsidian-glass rounded-2xl p-2">
-      <div class="flex items-center gap-1.5">
-        <button
-          id="hud-toggle-btn"
-          type="button"
-          aria-expanded="false"
-          class="flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-[11px] font-medium text-slate-700 transition hover:text-slate-950 dark:text-slate-200 dark:hover:text-white"
-        >
-          <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-          <span>Observatório 3D</span>
-          <svg id="hud-chevron" class="h-3 w-3 text-slate-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-          </svg>
-        </button>
-
-        <button
-          id="hud-explore-btn"
-          type="button"
-          title="Explorar livremente a órbita 3D"
-          class="rounded-xl border border-black/10 bg-black/[0.04] px-2.5 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-sky-400"
-        >
-          Explorar
-        </button>
-
-        <button
-          id="hud-pause-btn"
-          type="button"
-          aria-label="Pausar animação 3D"
-          title="Pausar / Retomar rotação"
-          class="inline-flex h-7 w-7 items-center justify-center rounded-xl border border-black/10 bg-black/[0.04] text-slate-700 transition hover:border-sky-400 dark:border-white/12 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-sky-400"
-        >
-          <svg id="hud-icon-pause" class="h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
-          </svg>
-          <svg id="hud-icon-play" class="hidden h-3 w-3" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Enquadramentos de Câmera -->
-      <div id="hud-views" class="hidden mt-2 flex gap-1.5 border-t border-black/[0.08] pt-2 dark:border-white/[0.08]">
-        <button type="button" data-view="orbit" data-active="true" class="hud-view-btn rounded-xl border border-black/10 px-2.5 py-1 text-[10px] font-medium text-slate-600 transition dark:border-white/12 dark:text-slate-300">
-          Órbita
-        </button>
-        <button type="button" data-view="horizon" data-active="false" class="hud-view-btn rounded-xl border border-black/10 px-2.5 py-1 text-[10px] font-medium text-slate-600 transition dark:border-white/12 dark:text-slate-300">
-          Horizonte
-        </button>
-        <button type="button" data-view="deep" data-active="false" class="hud-view-btn rounded-xl border border-black/10 px-2.5 py-1 text-[10px] font-medium text-slate-600 transition dark:border-white/12 dark:text-slate-300">
-          Espaço Profundo
-        </button>
-      </div>
-    </div>
+      <!-- ============================================================
+           10. RODAPÉ ESTILO COLOFÃO LATEX
+           ============================================================ -->
+      <footer class="mt-12 flex flex-col items-start justify-between gap-2 border-t border-paper-hairline pt-4 text-xs text-paper-muted dark:border-paper-darkHairline dark:text-paper-darkMuted sm:flex-row sm:items-center">
+        <span>© 2026 Rai Garcia Torres</span>
+        <span class="font-mono text-[11px]">Tipografia inspirada em LaTeX · Página 1 de 1</span>
+      </footer>
+    </main>
   </div>
 
-  <!-- Toast de Feedback (substitui qualquer alert()) -->
+  <!-- Toast Discreto de Feedback (sem alert()) -->
   <div
     id="toast"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-white/15 bg-slate-900/95 px-5 py-2.5 text-xs font-medium text-white opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 dark:bg-white dark:text-slate-950"
+    class="no-print pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-[2px] border border-paper-ink bg-paper-ink px-4 py-2 font-mono text-xs text-white opacity-0 shadow-md transition-all duration-200 dark:border-paper-darkInk dark:bg-paper-darkInk dark:text-paper-darkDesk"
   >
     Ação concluída.
   </div>
 
-  <!-- ============================================================
-       SCRIPT PRINCIPAL: ENGINE 3D REALISTA + DADOS & INTERAÇÕES
-       ============================================================ -->
+  <!-- JavaScript Minimalista e Modular -->
   <script>
     const WHATSAPP_NUMBER = "5515997693102";
-    const prefersReducedMotion = () =>
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    /* ------------------------------------------------------------
-     * 1. ENGINE 3D: PLANETA TERRA / EXOPLANETA REALISTA EM ÓRBITA
-     * ------------------------------------------------------------ */
-    const ObservatoryEngine = (() => {
-      let scene, camera, renderer, clock;
-      let worldGroup, planetGroup, earthMesh, cloudsMesh, atmosphereMesh, moonPivot, moonMesh;
-      let starfieldMat, milkyWayGroup, sunSprite;
-
-      let initialized = false;
-      let paused = false;
-      let exploreMode = false;
-      let viewMode = "orbit"; // 'orbit' | 'horizon' | 'deep'
-      let scrollRatio = 0;
-
-      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-      const manualOrbit = { rx: 0, ry: 0, trx: 0, try: 0, dragging: false, lx: 0, ly: 0 };
-
-      /* Direção solar consistente entre luz, terminador e shader Fresnel */
-      const sunDir = new THREE.Vector3(-0.76, 0.32, 0.56).normalize();
-
-      /* Ruído FBM determinístico para continentes, relevo e nuvens */
-      function hash2(x, y) {
-        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
-        return s - Math.floor(s);
-      }
-
-      function noise2(x, y) {
-        const ix = Math.floor(x), iy = Math.floor(y);
-        const fx = x - ix, fy = y - iy;
-        const ux = fx * fx * (3 - 2 * fx);
-        const uy = fy * fy * (3 - 2 * fy);
-        const a = hash2(ix, iy);
-        const b = hash2(ix + 1, iy);
-        const c = hash2(ix, iy + 1);
-        const d = hash2(ix + 1, iy + 1);
-        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-      }
-
-      function fbm(x, y, octaves = 5) {
-        let value = 0, amp = 0.5, freq = 1;
-        for (let i = 0; i < octaves; i++) {
-          value += amp * noise2(x * freq, y * freq);
-          freq *= 2.05;
-          amp *= 0.5;
-        }
-        return value;
-      }
-
-      /* Textura Procedural 1024x512 da Terra/Exoplaneta (Albedo + Bump + Roughness) */
-      function createEarthTextures() {
-        const w = 1024, h = 512;
-        const cCanvas = document.createElement("canvas");
-        cCanvas.width = w; cCanvas.height = h;
-        const cCtx = cCanvas.getContext("2d");
-
-        const bCanvas = document.createElement("canvas");
-        bCanvas.width = w; bCanvas.height = h;
-        const bCtx = bCanvas.getContext("2d");
-
-        const rCanvas = document.createElement("canvas");
-        rCanvas.width = w; rCanvas.height = h;
-        const rCtx = rCanvas.getContext("2d");
-
-        const cImg = cCtx.createImageData(w, h);
-        const bImg = bCtx.createImageData(w, h);
-        const rImg = rCtx.createImageData(w, h);
-
-        for (let y = 0; y < h; y++) {
-          const v = y / h;
-          const lat = Math.abs(v - 0.5) * 2.0; // 0 equador -> 1 polos
-
-          for (let x = 0; x < w; x++) {
-            const u = x / w;
-            // Mapeamento suave em cilindro contínuo para evitar costura visível
-            const angle = u * Math.PI * 2;
-            const nx = Math.cos(angle) * 1.45 + 3.1;
-            const nz = Math.sin(angle) * 1.45 + 3.1;
-            const ny = v * 3.2;
-
-            const elev = fbm(nx + ny * 0.18, nz + v * 2.8, 5);
-            const detail = fbm(nx * 3.4, nz * 3.4 + v * 6.0, 3);
-            const moisture = fbm(nx * 1.9 + 7.2, nz * 1.9 + v * 3.5, 4);
-
-            let r, g, b, bumpVal, roughVal;
-
-            // Calotas polares com bordas irregulares
-            const iceThreshold = 0.80 + (detail - 0.5) * 0.12;
-            if (lat > iceThreshold) {
-              r = 226; g = 234; b = 242;
-              bumpVal = 150;
-              roughVal = 205;
-            } else if (elev < 0.505) {
-              // Oceanos profundos -> plataformas costeiras azul-turquesa
-              const depth = elev / 0.505;
-              const shallow = Math.pow(Math.max(0, (depth - 0.82) / 0.18), 1.6);
-              r = 9 + depth * 18 + shallow * 34;
-              g = 26 + depth * 46 + shallow * 72;
-              b = 58 + depth * 68 + shallow * 58;
-              bumpVal = 112;
-              roughVal = 78; // oceano mais reflexivo
-            } else {
-              // Continentes: florestas, savanas/ocres e cordilheiras
-              const landH = (elev - 0.505) / 0.495;
-              if (landH > 0.58) {
-                // Cadeias montanhosas / picos
-                const snow = Math.min(1, (landH - 0.58) * 2.8);
-                r = 112 + snow * 105;
-                g = 104 + snow * 112;
-                b = 94 + snow * 124;
-              } else if (moisture < 0.44 && lat < 0.55) {
-                // Regiões áridas / areia quente
-                r = 164 + detail * 32;
-                g = 144 + detail * 26;
-                b = 106 + detail * 18;
-              } else {
-                // Vegetação temperada e tropical
-                r = 42 + landH * 65 + detail * 18;
-                g = 86 + landH * 42 + detail * 24;
-                b = 50 + landH * 28 + detail * 12;
-              }
-              bumpVal = Math.min(255, 130 + landH * 140 + detail * 28);
-              roughVal = 228; // terra mais fosca
-            }
-
-            const p = (y * w + x) * 4;
-            cImg.data[p] = Math.max(0, Math.min(255, r));
-            cImg.data[p + 1] = Math.max(0, Math.min(255, g));
-            cImg.data[p + 2] = Math.max(0, Math.min(255, b));
-            cImg.data[p + 3] = 255;
-
-            bImg.data[p] = bumpVal;
-            bImg.data[p + 1] = bumpVal;
-            bImg.data[p + 2] = bumpVal;
-            bImg.data[p + 3] = 255;
-
-            rImg.data[p] = roughVal;
-            rImg.data[p + 1] = roughVal;
-            rImg.data[p + 2] = roughVal;
-            rImg.data[p + 3] = 255;
-          }
-        }
-
-        cCtx.putImageData(cImg, 0, 0);
-        bCtx.putImageData(bImg, 0, 0);
-        rCtx.putImageData(rImg, 0, 0);
-
-        const map = new THREE.CanvasTexture(cCanvas);
-        const bumpMap = new THREE.CanvasTexture(bCanvas);
-        const roughnessMap = new THREE.CanvasTexture(rCanvas);
-        map.anisotropy = 8;
-        return { map, bumpMap, roughnessMap };
-      }
-
-      /* Textura Procedural 1024x512 de Camada de Nuvens Translúcidas */
-      function createCloudsTexture() {
-        const w = 1024, h = 512;
-        const canvas = document.createElement("canvas");
-        canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        const img = ctx.createImageData(w, h);
-
-        for (let y = 0; y < h; y++) {
-          const v = y / h;
-          for (let x = 0; x < w; x++) {
-            const u = x / w;
-            const angle = u * Math.PI * 2;
-            const nx = Math.cos(angle) * 2.1 + 9.4;
-            const nz = Math.sin(angle) * 2.1 + 4.2;
-
-            // Bandas de nuvens com leve cisalhamento atmosférico
-            const n = fbm(nx + Math.sin(v * 9.0) * 0.28, nz + v * 4.4, 5);
-            const alpha = Math.max(0, Math.min(1, (n - 0.50) * 3.1));
-
-            const p = (y * w + x) * 4;
-            img.data[p] = 242;
-            img.data[p + 1] = 247;
-            img.data[p + 2] = 255;
-            img.data[p + 3] = Math.round(alpha * 205);
-          }
-        }
-
-        ctx.putImageData(img, 0, 0);
-        const tex = new THREE.CanvasTexture(canvas);
-        tex.anisotropy = 4;
-        return tex;
-      }
-
-      /* Textura Procedural da Lua Rochosa com Crateras */
-      function createMoonTexture() {
-        const w = 512, h = 256;
-        const canvas = document.createElement("canvas");
-        canvas.width = w; canvas.height = h;
-        const ctx = canvas.getContext("2d");
-
-        ctx.fillStyle = "#8c929c";
-        ctx.fillRect(0, 0, w, h);
-
-        for (let i = 0; i < 220; i++) {
-          const x = Math.random() * w;
-          const y = Math.random() * h;
-          const r = 6 + Math.random() * 26;
-          ctx.fillStyle = i % 2 === 0 ? "rgba(52, 56, 66, 0.2)" : "rgba(195, 200, 210, 0.14)";
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        for (let i = 0; i < 70; i++) {
-          const x = Math.random() * w;
-          const y = 14 + Math.random() * (h - 28);
-          const r = 2 + Math.random() * 11;
-          ctx.fillStyle = "rgba(40, 44, 52, 0.42)";
-          ctx.strokeStyle = "rgba(225, 230, 238, 0.34)";
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        }
-
-        return new THREE.CanvasTexture(canvas);
-      }
-
-      /* Sprite Radial para Brilho Volumétrico e Via Láctea */
-      function createGlowTexture(stops) {
-        const canvas = document.createElement("canvas");
-        canvas.width = 256; canvas.height = 256;
-        const ctx = canvas.getContext("2d");
-        const grad = ctx.createRadialGradient(128, 128, 2, 128, 128, 128);
-        stops.forEach(([o, c]) => grad.addColorStop(o, c));
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 256, 256);
-        return new THREE.CanvasTexture(canvas);
-      }
-
-      /* Shader GLSL de Dispersão Atmosférica (Fresnel Rim Glow orientado pelo Sol) */
-      function createAtmosphereMesh(radius) {
-        const geo = new THREE.SphereGeometry(radius * 1.06, 64, 48);
-        const mat = new THREE.ShaderMaterial({
-          uniforms: {
-            uSunDir: { value: sunDir.clone() },
-            uDayColor: { value: new THREE.Color(0x38bdf8) },
-            uTerminatorColor: { value: new THREE.Color(0xd6c3a5) }
-          },
-          vertexShader: `
-            varying vec3 vNormalWorld;
-            varying vec3 vWorldPos;
-            void main() {
-              vec4 worldPosition = modelMatrix * vec4(position, 1.0);
-              vWorldPos = worldPosition.xyz;
-              vNormalWorld = normalize(mat3(modelMatrix) * normal);
-              gl_Position = projectionMatrix * viewMatrix * worldPosition;
-            }
-          `,
-          fragmentShader: `
-            uniform vec3 uSunDir;
-            uniform vec3 uDayColor;
-            uniform vec3 uTerminatorColor;
-            varying vec3 vNormalWorld;
-            varying vec3 vWorldPos;
-            void main() {
-              vec3 viewDir = normalize(cameraPosition - vWorldPos);
-              float fresnel = pow(1.0 - max(dot(vNormalWorld, viewDir), 0.0), 3.2);
-              float sunFactor = smoothstep(-0.28, 0.55, dot(vNormalWorld, uSunDir));
-              vec3 col = mix(uTerminatorColor, uDayColor, smoothstep(0.0, 0.72, sunFactor));
-              float alpha = fresnel * sunFactor * 0.85;
-              gl_FragColor = vec4(col, alpha);
-            }
-          `,
-          transparent: true,
-          blending: THREE.AdditiveBlending,
-          side: THREE.FrontSide,
-          depthWrite: false
-        });
-        return new THREE.Mesh(geo, mat);
-      }
-
-      /* Campo Estelar Profundo (~4.000 estrelas espectrais com cintilação) */
-      function buildStarfield() {
-        const count = 4000;
-        const positions = new Float32Array(count * 3);
-        const colors = new Float32Array(count * 3);
-        const sizes = new Float32Array(count);
-        const phases = new Float32Array(count);
-
-        const spectral = [
-          new THREE.Color(0x9bb8ff), // O/B azul
-          new THREE.Color(0xdbeafe), // A branco-azulado
-          new THREE.Color(0xffffff), // F branco
-          new THREE.Color(0xfef3c7), // G amarelo
-          new THREE.Color(0xfdba74)  // K/M alaranjado
-        ];
-
-        for (let i = 0; i < count; i++) {
-          const r = 30 + Math.random() * 90;
-          const theta = Math.random() * Math.PI * 2;
-          const phi = Math.acos(2 * Math.random() - 1);
-
-          positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-          positions[i * 3 + 1] = r * Math.cos(phi);
-          positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-          const c = spectral[Math.floor(Math.pow(Math.random(), 1.15) * spectral.length)];
-          const lum = 0.55 + Math.random() * 0.45;
-          colors[i * 3] = c.r * lum;
-          colors[i * 3 + 1] = c.g * lum;
-          colors[i * 3 + 2] = c.b * lum;
-
-          sizes[i] = Math.pow(Math.random(), 3.0) * 3.0 + 0.75;
-          phases[i] = Math.random() * Math.PI * 2;
-        }
-
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-        geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-        geo.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
-        geo.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
-
-        starfieldMat = new THREE.ShaderMaterial({
-          uniforms: {
-            uTime: { value: 0 },
-            uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
-          },
-          vertexShader: `
-            attribute float aSize;
-            attribute float aPhase;
-            varying vec3 vColor;
-            varying float vTwinkle;
-            uniform float uTime;
-            uniform float uPixelRatio;
-            void main() {
-              vColor = color;
-              vTwinkle = 0.80 + 0.20 * sin(uTime * 1.5 + aPhase);
-              vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-              gl_PointSize = aSize * uPixelRatio * (52.0 / -mvPosition.z);
-              gl_Position = projectionMatrix * mvPosition;
-            }
-          `,
-          fragmentShader: `
-            varying vec3 vColor;
-            varying float vTwinkle;
-            void main() {
-              float d = length(gl_PointCoord - vec2(0.5));
-              if (d > 0.5) discard;
-              float core = smoothstep(0.5, 0.02, d);
-              gl_FragColor = vec4(vColor, pow(core, 1.8) * vTwinkle);
-            }
-          `,
-          vertexColors: true,
-          transparent: true,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-
-        return new THREE.Points(geo, starfieldMat);
-      }
-
-      /* Faixa tênue da Via Láctea ao fundo */
-      function buildMilkyWay() {
-        const group = new THREE.Group();
-        const texBlue = createGlowTexture([
-          [0.0, "rgba(125, 211, 252, 0.13)"],
-          [0.45, "rgba(56, 100, 170, 0.05)"],
-          [1.0, "rgba(5, 7, 12, 0.0)"]
-        ]);
-        const texSand = createGlowTexture([
-          [0.0, "rgba(214, 195, 165, 0.10)"],
-          [0.5, "rgba(100, 116, 150, 0.04)"],
-          [1.0, "rgba(5, 7, 12, 0.0)"]
-        ]);
-
-        const bands = [
-          { pos: [-26, 14, -52], scale: [46, 16], tex: texBlue },
-          { pos: [-6, 5, -56], scale: [54, 18], tex: texSand },
-          { pos: [16, -6, -54], scale: [48, 17], tex: texBlue },
-          { pos: [34, -15, -48], scale: [40, 14], tex: texSand }
-        ];
-
-        bands.forEach((b) => {
-          const sp = new THREE.Sprite(
-            new THREE.SpriteMaterial({
-              map: b.tex,
-              transparent: true,
-              depthWrite: false,
-              blending: THREE.AdditiveBlending
-            })
-          );
-          sp.position.set(b.pos[0], b.pos[1], b.pos[2]);
-          sp.scale.set(b.scale[0], b.scale[1], 1);
-          group.add(sp);
-        });
-        return group;
-      }
-
-      /* Construção do Sistema Terra + Nuvens + Atmosfera + Lua */
-      function buildPlanetSystem() {
-        const system = new THREE.Group();
-        const radius = 3.1;
-
-        const { map, bumpMap, roughnessMap } = createEarthTextures();
-        earthMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(radius, 72, 56),
-          new THREE.MeshStandardMaterial({
-            map,
-            bumpMap,
-            bumpScale: 0.045,
-            roughnessMap,
-            roughness: 0.92,
-            metalness: 0.06
-          })
-        );
-        system.add(earthMesh);
-
-        // Camada de nuvens translúcidas girando separadamente
-        cloudsMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(radius * 1.014, 64, 48),
-          new THREE.MeshStandardMaterial({
-            map: createCloudsTexture(),
-            transparent: true,
-            opacity: 0.85,
-            roughness: 0.95,
-            metalness: 0.0,
-            depthWrite: false
-          })
-        );
-        system.add(cloudsMesh);
-
-        // Halo Atmosférico Fresnel (Shader GLSL)
-        atmosphereMesh = createAtmosphereMesh(radius);
-        system.add(atmosphereMesh);
-
-        // Lua Rochosa com Crateras em órbita lenta
-        moonPivot = new THREE.Group();
-        moonPivot.rotation.set(0.12, 0.85, 0.06);
-        const moonTex = createMoonTexture();
-        moonMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(0.46, 36, 28),
-          new THREE.MeshStandardMaterial({
-            map: moonTex,
-            bumpMap: moonTex,
-            bumpScale: 0.03,
-            roughness: 0.95,
-            metalness: 0.02
-          })
-        );
-        moonMesh.position.set(6.8, 0.9, -2.4);
-        moonPivot.add(moonMesh);
-        system.add(moonPivot);
-
-        // Inclinação axial terrestre (23.4°) e posicionamento editorial à direita
-        system.rotation.z = -0.41;
-        system.position.set(3.45, -0.45, -2.5);
-        return system;
-      }
-
-      function applyTheme(isDark) {
-        if (!scene) return;
-        scene.background = new THREE.Color(isDark ? 0x05070c : 0xe9edf4);
-        if (milkyWayGroup) milkyWayGroup.visible = isDark;
-        if (sunSprite) sunSprite.visible = isDark;
-      }
-
-      function init() {
-        const canvas = document.getElementById("observatory-canvas");
-        if (!canvas || typeof THREE === "undefined") return;
-
-        try {
-          scene = new THREE.Scene();
-          camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 220);
-          camera.position.set(-0.7, 0.8, 10.4);
-
-          renderer = new THREE.WebGLRenderer({
-            canvas,
-            antialias: true,
-            powerPreference: "high-performance"
-          });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          renderer.setSize(window.innerWidth, window.innerHeight);
-          renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.1;
-
-          // Luz solar direcional (cria terminador dia/noite realista)
-          const sunLight = new THREE.DirectionalLight(0xfff5e4, 2.55);
-          sunLight.position.copy(sunDir.clone().multiplyScalar(42));
-          scene.add(sunLight);
-
-          // Preenchimento espacial bem discreto
-          const spaceAmb = new THREE.HemisphereLight(0x38bdf8, 0x02040a, 0.14);
-          scene.add(spaceAmb);
-
-          worldGroup = new THREE.Group();
-          scene.add(worldGroup);
-
-          worldGroup.add(buildStarfield());
-          milkyWayGroup = buildMilkyWay();
-          worldGroup.add(milkyWayGroup);
-
-          // Brilho solar distante
-          const sunTex = createGlowTexture([
-            [0.0, "rgba(255, 252, 240, 1.0)"],
-            [0.16, "rgba(255, 236, 198, 0.8)"],
-            [0.42, "rgba(125, 211, 252, 0.22)"],
-            [1.0, "rgba(5, 7, 12, 0.0)"]
-          ]);
-          sunSprite = new THREE.Sprite(
-            new THREE.SpriteMaterial({
-              map: sunTex,
-              transparent: true,
-              depthWrite: false,
-              blending: THREE.AdditiveBlending
-            })
-          );
-          sunSprite.position.copy(sunDir.clone().multiplyScalar(58));
-          sunSprite.scale.set(15, 15, 1);
-          worldGroup.add(sunSprite);
-
-          planetGroup = buildPlanetSystem();
-          worldGroup.add(planetGroup);
-
-          applyTheme(document.documentElement.classList.contains("dark"));
-          clock = new THREE.Clock();
-          initialized = true;
-
-          bindEvents(canvas);
-        } catch (err) {
-          console.warn("WebGL indisponível:", err);
-        }
-      }
-
-      function bindEvents(canvas) {
-        window.addEventListener("resize", () => {
-          if (!renderer || !camera) return;
-          camera.aspect = window.innerWidth / window.innerHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(window.innerWidth, window.innerHeight);
-        });
-
-        window.addEventListener("mousemove", (e) => {
-          pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
-          pointer.ty = -(e.clientY / window.innerHeight) * 2 + 1;
-
-          if (manualOrbit.dragging) {
-            const dx = e.clientX - manualOrbit.lx;
-            const dy = e.clientY - manualOrbit.ly;
-            manualOrbit.try += dx * 0.0055;
-            manualOrbit.trx = Math.max(-0.75, Math.min(0.75, manualOrbit.trx + dy * 0.0045));
-            manualOrbit.lx = e.clientX;
-            manualOrbit.ly = e.clientY;
-          }
-        }, { passive: true });
-
-        canvas.addEventListener("mousedown", (e) => {
-          if (!exploreMode) return;
-          manualOrbit.dragging = true;
-          manualOrbit.lx = e.clientX;
-          manualOrbit.ly = e.clientY;
-        });
-
-        window.addEventListener("mouseup", () => {
-          manualOrbit.dragging = false;
-        });
-
-        canvas.addEventListener("touchstart", (e) => {
-          if (!exploreMode || e.touches.length !== 1) return;
-          manualOrbit.dragging = true;
-          manualOrbit.lx = e.touches[0].clientX;
-          manualOrbit.ly = e.touches[0].clientY;
-        }, { passive: true });
-
-        canvas.addEventListener("touchmove", (e) => {
-          if (!manualOrbit.dragging || e.touches.length !== 1) return;
-          const dx = e.touches[0].clientX - manualOrbit.lx;
-          const dy = e.touches[0].clientY - manualOrbit.ly;
-          manualOrbit.try += dx * 0.0065;
-          manualOrbit.trx = Math.max(-0.75, Math.min(0.75, manualOrbit.trx + dy * 0.005));
-          manualOrbit.lx = e.touches[0].clientX;
-          manualOrbit.ly = e.touches[0].clientY;
-        }, { passive: true });
-
-        window.addEventListener("touchend", () => {
-          manualOrbit.dragging = false;
-        });
-      }
-
-      function animate() {
-        requestAnimationFrame(animate);
-        if (!initialized) return;
-
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const shouldMove = !paused && !prefersReducedMotion();
-
-        pointer.x += (pointer.tx - pointer.x) * 0.04;
-        pointer.y += (pointer.ty - pointer.y) * 0.04;
-        manualOrbit.rx += (manualOrbit.trx - manualOrbit.rx) * 0.07;
-        manualOrbit.ry += (manualOrbit.try - manualOrbit.ry) * 0.07;
-
-        if (shouldMove) {
-          starfieldMat.uniforms.uTime.value += dt;
-          earthMesh.rotation.y += dt * 0.042;
-          cloudsMesh.rotation.y += dt * 0.058; // nuvens levemente mais rápidas
-          moonPivot.rotation.y += dt * 0.075;
-          moonMesh.rotation.y += dt * 0.10;
-        }
-
-        // Coreografia da câmera conforme enquadramento escolhido ou scroll
-        let camX, camY, camZ, lookX, lookY, lookZ;
-
-        if (viewMode === "horizon") {
-          camX = 0.85;
-          camY = 2.05;
-          camZ = 3.9;
-          lookX = 3.2;
-          lookY = 0.35;
-          lookZ = -2.5;
-        } else if (viewMode === "deep") {
-          camX = -4.2;
-          camY = 2.1;
-          camZ = 15.2;
-          lookX = 1.2;
-          lookY = -0.1;
-          lookZ = -4.0;
-        } else {
-          const s = scrollRatio;
-          camX = -0.8 + Math.sin(s * Math.PI * 1.15) * 3.4;
-          camY = 0.85 - s * 1.55 + Math.sin(s * Math.PI) * 0.7;
-          camZ = 10.4 - Math.sin(s * Math.PI) * 2.4 + s * 2.0;
-          lookX = 2.2 - s * 1.2;
-          lookY = -0.2 - s * 0.3;
-          lookZ = -2.6;
-        }
-
-        camX += pointer.x * 0.5;
-        camY += pointer.y * 0.32;
-
-        camera.position.x += (camX - camera.position.x) * 0.04;
-        camera.position.y += (camY - camera.position.y) * 0.04;
-        camera.position.z += (camZ - camera.position.z) * 0.04;
-        camera.lookAt(lookX, lookY, lookZ);
-
-        worldGroup.rotation.x = manualOrbit.rx;
-        worldGroup.rotation.y = manualOrbit.ry;
-
-        renderer.render(scene, camera);
-      }
-
-      return {
-        init,
-        animate,
-        applyTheme,
-        setScroll: (v) => { scrollRatio = Math.max(0, Math.min(1, v)); },
-        setView: (mode) => {
-          viewMode = mode;
-          manualOrbit.trx = 0;
-          manualOrbit.try = 0;
-        },
-        setPaused: (v) => { paused = v; },
-        getPaused: () => paused,
-        setExplore: (v) => {
-          exploreMode = v;
-          document.body.classList.toggle("explore-mode", v);
-          const banner = document.getElementById("explore-banner");
-          if (banner) {
-            banner.classList.toggle("opacity-100", v);
-            banner.classList.toggle("translate-y-0", v);
-            banner.classList.toggle("opacity-0", !v);
-            banner.classList.toggle("-translate-y-4", !v);
-          }
-        },
-        getExplore: () => exploreMode
-      };
-    })();
-
-    /* ------------------------------------------------------------
-     * 2. DADOS ESTRUTURADOS (TRAJETÓRIA, PUBLICAÇÕES E CURSOS)
-     * ------------------------------------------------------------ */
-    const trajectoryData = {
-      experiencia: [
-        {
-          period: "Jan 2020 – Jan 2023",
-          title: "Professor de Física",
-          institution: "SENAC — Sorocaba, SP",
-          description: "Aulas para alunos do Ensino Médio Técnico em Informática.",
-          activities: [
-            "Aulas de TI (programação web e hardware)",
-            "Escrita de Material Didático para professores de Física",
-            "Organização de olimpíadas de Física e Astronomia",
-            "Organização de Feira de Ciências",
-            "Aulas de Arduino (eletrônica)"
-          ]
-        },
-        {
-          period: "Jan – Dez 2018 | Jan – Dez 2016",
-          title: "Professor de Física",
-          institution: "CESCON — Campinas, SP",
-          description: "Aulas de Física para estudantes do Ensino Fundamental."
-        },
-        {
-          period: "Ago – Dez 2017",
-          title: "Professor de Física, Matemática e Química",
-          institution: "Escola Ápice — Campinas, SP",
-          description: "Docência para turmas do Ensino Médio regular."
-        },
-        {
-          period: "Jan – Dez 2015",
-          title: "Professor de Física e Matemática",
-          institution: "PROCEU — Campinas, SP",
-          description: "Aulas preparatórias para estudantes de Pré-Vestibular."
-        }
-      ],
-      formacao: [
-        {
-          period: "Em andamento",
-          title: "Doutorado em Ensino",
-          institution: "UNICAMP — Campinas, SP",
-          description: "Pesquisa em formação colaborativa de professores de ciências e Educação Ambiental Crítica."
-        },
-        {
-          period: "2023 – 2025",
-          title: "Mestrado em Ensino de Ciências e Matemática",
-          institution: "UNICAMP — Campinas, SP",
-          description: "Formação stricto sensu com foco em inovação didática, metodologias ativas e ensino de ciências."
-        },
-        {
-          period: "Previsão 2027",
-          title: "Bacharelado em Ciência de Dados & Tecnologia da Informação",
-          institution: "UNIVESP — Sorocaba, SP",
-          description: "Formação interdisciplinar em computação, análise de dados e desenvolvimento tecnológico."
-        },
-        {
-          period: "2013 – 2019",
-          title: "Licenciatura em Física",
-          institution: "UNICAMP — Campinas, SP",
-          description: "Base sólida em Física teórica, experimental e fundamentos pedagógicos."
-        }
-      ],
-      habilidades: {
-        tecnicas: [
-          "Metodologias Ativas",
-          "Inteligência Artificial",
-          "Experimentação",
-          "Computação",
-          "Programação Web",
-          "Arduino",
-          "Hardware",
-          "Ciência de Dados"
-        ],
-        soft: [
-          "Proatividade",
-          "Autodidata",
-          "Criatividade",
-          "Organização",
-          "Sensibilidade Cultural",
-          "Consciência Social"
-        ]
-      }
+    const EMAIL_ADDRESS = "raigarciatorres@outlook.com";
+
+    /* Referências BibTeX formatadas para cópia rápida */
+    const bibtexEntries = {
+      ensipex2025: `@inproceedings{torres2025ensipex,
+  author    = {Torres, Rai Garcia},
+  title     = {Men{\\c{c}}{\\~a}o Honrosa -- IV Congresso Brasileiro On-line de Ensino, Pesquisa e Extens{\\~a}o (ENSIPEX)},
+  booktitle = {Anais do IV Congresso Brasileiro On-line de Ensino, Pesquisa e Extens{\\~a}o (ENSIPEX)},
+  year      = {2025},
+  month     = jan,
+  note      = {Apresenta{\\c{c}}{\\~a}o de P{\\^o}ster},
+  doi       = {10.51189/iv-ensipex/48037}
+}`,
+      brispe2024: `@inproceedings{torres2024brispe,
+  author    = {Torres, Rai Garcia},
+  title     = {VII Brazilian Meeting on Research Integrity, Science Ethics, and Publication (VII BRISPE)},
+  booktitle = {VII BRISPE -- Universidade Federal do Rio de Janeiro (UFRJ)},
+  year      = {2024},
+  month     = dec,
+  note      = {Apresenta{\\c{c}}{\\~a}o Oral}
+}`,
+      laai2024: `@inproceedings{torres2024laai,
+  author    = {Torres, Rai Garcia},
+  title     = {1st Latin American Conference on Ethics in Artificial Intelligence (LAAI-Ethics)},
+  booktitle = {Proceedings of the 1st Latin American Conference on Ethics in Artificial Intelligence (LAAI-Ethics)},
+  publisher = {UFF},
+  year      = {2024},
+  month     = nov,
+  note      = {Apresenta{\\c{c}}{\\~a}o Oral},
+  doi       = {10.5753/laai-ethics.2024.32450}
+}`
     };
 
-    const publicationsData = [
-      {
-        title: "Menção Honrosa — IV Congresso Brasileiro On-line de Ensino, Pesquisa e Extensão (ENSIPEX)",
-        authors: "Torres, R. G.",
-        details: "Apresentação de Pôster • Janeiro 2025",
-        highlight: true,
-        categories: ["apresentacao", "doi"],
-        links: [
-          { label: "Certificado", url: "https://ime.events/certificado/download/QU964-HGC66-KQ0DH-8N3HQ" },
-          { label: "DOI: 10.51189/iv-ensipex/48037", url: "https://doi.org/10.51189/iv-ensipex/48037" }
-        ]
-      },
-      {
-        title: "VII Brazilian Meeting on Research Integrity, Science Ethics, and Publication (VII BRISPE)",
-        authors: "Torres, R. G.",
-        details: "Apresentação Oral — UFRJ • Dezembro 2024",
-        highlight: false,
-        categories: ["apresentacao"],
-        links: []
-      },
-      {
-        title: "1st Latin American Conference on Ethics in Artificial Intelligence (LAAI-Ethics)",
-        authors: "Torres, R. G.",
-        details: "Apresentação Oral — UFF • Novembro 2024",
-        highlight: false,
-        categories: ["apresentacao", "doi"],
-        links: [
-          { label: "DOI: 10.5753/laai-ethics.2024.32450", url: "http://dx.doi.org/10.5753/laai-ethics.2024.32450" }
-        ]
-      },
-      {
-        title: "5º Congresso de Inteligência Artificial da PUC-SP",
-        authors: "Torres, R. G.",
-        details: "Participante • Novembro 2024",
-        highlight: false,
-        categories: ["participacao"],
-        links: []
-      },
-      {
-        title: "4º Congresso de Inteligência Artificial da PUC-SP",
-        authors: "Torres, R. G.",
-        details: "Participante • Novembro 2023",
-        highlight: false,
-        categories: ["participacao"],
-        links: []
-      }
-    ];
-
-    const coursesData = [
-      {
-        name: "Fundamentos e aplicativos de design instrucional",
-        org: "University of Illinois",
-        status: "andamento",
-        statusLabel: "Em andamento",
-        description: "Fundamentos de arquitetura pedagógica e design de experiências de aprendizagem digitais."
-      },
-      {
-        name: "Design Instrucional e Tecnologia com Articulate Storyline 360",
-        org: "EVG",
-        status: "andamento",
-        statusLabel: "Em andamento",
-        description: "Criação de recursos educacionais interativos e objetos digitais de aprendizagem."
-      },
-      {
-        name: "Produção Editorial",
-        org: "Universidade do Livro",
-        status: "andamento",
-        statusLabel: "Em andamento",
-        description: "Processos editoriais, revisão técnica e estruturação de publicações didáticas e acadêmicas."
-      },
-      {
-        name: "Research Academy Scopus AI: Conteúdo confiável com ajuda de IA responsável",
-        org: "ELSEVIER Research Academy • 2024",
-        status: "concluido",
-        statusLabel: "Concluído",
-        description: "Uso responsável de Inteligência Artificial na pesquisa acadêmica e na produção científica confiável."
-      },
-      {
-        name: "Progress Toward Gender Equality in Research and Innovation - 2024 Review",
-        org: "ELSEVIER Research Academy • 2024",
-        status: "concluido",
-        statusLabel: "Concluído",
-        description: "Análise contemporânea sobre equidade de gênero na pesquisa científica e na inovação."
-      },
-      {
-        name: "Gestão de Projetos Educacionais",
-        org: "Enap • Outubro 2022",
-        status: "concluido",
-        statusLabel: "Concluído",
-        description: "Planejamento, execução, monitoramento e avaliação de projetos no contexto educacional."
-      },
-      {
-        name: "Políticas Públicas de Educação",
-        org: "Enap • Junho 2022",
-        status: "concluido",
-        statusLabel: "Concluído",
-        description: "Estudo sobre formulação e implementação de políticas públicas educacionais no Brasil."
-      }
-    ];
-
-    /* ------------------------------------------------------------
-     * 3. UTILITÁRIOS DE INTERFACE (TOAST, TEMA, FALLBACK FOTO)
-     * ------------------------------------------------------------ */
+    /* Toast discreto */
     let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.remove("opacity-0", "translate-y-4");
-      toast.classList.add("opacity-100", "translate-y-0");
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove("opacity-0", "translate-y-3");
+      el.classList.add("opacity-100", "translate-y-0");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100", "translate-y-0");
-        toast.classList.add("opacity-0", "translate-y-4");
-      }, 3000);
+        el.classList.remove("opacity-100", "translate-y-0");
+        el.classList.add("opacity-0", "translate-y-3");
+      }, 2600);
     }
 
-    function initThemeToggle() {
-      const btn = document.getElementById("theme-toggle");
-      const label = document.getElementById("theme-label");
-      if (!btn) return;
+    /* Cópia segura para área de transferência (compatível com iframes via execCommand) */
+    function copyToClipboard(text, successMsg) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+      document.body.removeChild(textarea);
+    }
 
-      const syncUI = () => {
-        const isDark = document.documentElement.classList.contains("dark");
-        if (label) label.textContent = isDark ? "Claro" : "Cosmos";
-        btn.setAttribute("aria-label", isDark ? "Ativar modo claro editorial" : "Ativar modo escuro cosmos");
-        ObservatoryEngine.applyTheme(isDark);
+    /* Oculta graciosamente o container da foto caso ../img/rai.jpeg não exista */
+    function initOptionalPhoto() {
+      const img = document.getElementById("header-photo");
+      const box = document.getElementById("header-photo-box");
+      if (!img || !box) return;
+
+      const hidePhoto = () => {
+        box.style.display = "none";
       };
 
+      img.addEventListener("error", hidePhoto);
+      if (img.complete && img.naturalWidth === 0) {
+        hidePhoto();
+      }
+    }
+
+    /* Alternador de Tema (Claro Papel / Leitura Noturna) */
+    function initTheme() {
+      const btn = document.getElementById("theme-toggle");
+      if (!btn) return;
       btn.addEventListener("click", () => {
         const isDark = document.documentElement.classList.toggle("dark");
         try {
-          localStorage.setItem("rgt-academic-theme", isDark ? "dark" : "light");
+          localStorage.setItem("rgt-latex-theme", isDark ? "dark" : "light");
         } catch (e) {}
-        syncUI();
-      });
-
-      syncUI();
-    }
-
-    function initBioPhotoFallback() {
-      const img = document.getElementById("bio-photo");
-      const fb = document.getElementById("bio-photo-fallback");
-      if (!img || !fb) return;
-
-      const showFallback = () => {
-        img.classList.add("hidden");
-        fb.classList.remove("hidden");
-        fb.classList.add("flex");
-      };
-
-      img.addEventListener("error", showFallback);
-      if (img.complete && img.naturalWidth === 0) showFallback();
-    }
-
-    /* ------------------------------------------------------------
-     * 4. ABAS INTERATIVAS DA TRAJETÓRIA (COM PÍLULA DESLIZANTE)
-     * ------------------------------------------------------------ */
-    let activeTrajectoryTab = "experiencia";
-
-    function moveTrajectoryIndicator(btn) {
-      const indicator = document.getElementById("trajectory-indicator");
-      if (!indicator || !btn) return;
-      indicator.style.width = `${btn.offsetWidth}px`;
-      indicator.style.height = `${btn.offsetHeight}px`;
-      indicator.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop}px, 0)`;
-    }
-
-    function renderTrajectoryTab(tabKey, animate = true) {
-      const panel = document.getElementById("trajectory-panel");
-      if (!panel) return;
-
-      const buildTimeline = (items) => `
-        <div class="relative space-y-8 border-l border-black/10 pl-6 dark:border-white/12 sm:pl-8">
-          ${items.map((item) => `
-            <article class="relative">
-              <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-sky-500 dark:border-[#0b0f19] dark:bg-sky-400 sm:-left-[39px]"></span>
-              <span class="inline-block rounded-full bg-sky-500/10 px-3 py-0.5 text-xs font-semibold text-sky-700 dark:bg-sky-400/15 dark:text-sky-300">
-                ${item.period}
-              </span>
-              <h3 class="mt-2 font-serif text-xl font-semibold text-slate-900 dark:text-white">${item.title}</h3>
-              <p class="text-sm font-medium text-slate-500 dark:text-[#d6c3a5]">${item.institution}</p>
-              ${item.description ? `<p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">${item.description}</p>` : ""}
-              ${item.activities ? `
-                <ul class="mt-3 grid gap-2 text-sm text-slate-600 dark:text-slate-300 sm:grid-cols-2">
-                  ${item.activities.map((a) => `
-                    <li class="flex items-start gap-2">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b89f79] dark:bg-[#d6c3a5]"></span>
-                      <span>${a}</span>
-                    </li>
-                  `).join("")}
-                </ul>
-              ` : ""}
-            </article>
-          `).join("")}
-        </div>
-      `;
-
-      const buildSkills = () => `
-        <div class="grid gap-8 md:grid-cols-2">
-          <div>
-            <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white">Competências Técnicas</h3>
-            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Integração entre ensino de ciências, computação e dados</p>
-            <div class="mt-5 flex flex-wrap gap-2.5">
-              ${trajectoryData.habilidades.tecnicas.map((s) => `
-                <span class="rounded-full border border-sky-500/25 bg-sky-500/10 px-4 py-2 text-xs font-medium text-sky-800 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-200">
-                  ${s}
-                </span>
-              `).join("")}
-            </div>
-          </div>
-          <div>
-            <h3 class="font-serif text-xl font-semibold text-slate-900 dark:text-white">Soft Skills</h3>
-            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Postura colaborativa, didática e sensibilidade sociocultural</p>
-            <div class="mt-5 flex flex-wrap gap-2.5">
-              ${trajectoryData.habilidades.soft.map((s) => `
-                <span class="rounded-full border border-black/10 bg-black/[0.03] px-4 py-2 text-xs font-medium text-slate-700 dark:border-[#d6c3a5]/30 dark:bg-[#d6c3a5]/10 dark:text-[#e8dcc8]">
-                  ${s}
-                </span>
-              `).join("")}
-            </div>
-          </div>
-        </div>
-      `;
-
-      const html = tabKey === "habilidades"
-        ? buildSkills()
-        : buildTimeline(trajectoryData[tabKey]);
-
-      if (!animate || prefersReducedMotion()) {
-        panel.innerHTML = html;
-        return;
-      }
-
-      panel.classList.add("is-switching");
-      setTimeout(() => {
-        panel.innerHTML = html;
-        panel.classList.remove("is-switching");
-      }, 170);
-    }
-
-    function selectTrajectoryTab(key, animate = true) {
-      const buttons = document.querySelectorAll(".trajectory-tab");
-      const targetBtn = document.querySelector(`.trajectory-tab[data-tab="${key}"]`);
-      if (!targetBtn) return;
-
-      activeTrajectoryTab = key;
-      buttons.forEach((b) => {
-        const active = b === targetBtn;
-        b.classList.toggle("text-slate-900", active);
-        b.classList.toggle("dark:text-white", active);
-        b.classList.toggle("font-semibold", active);
-        b.classList.toggle("text-slate-500", !active);
-        b.classList.toggle("dark:text-slate-400", !active);
-        b.classList.toggle("font-medium", !active);
-      });
-
-      moveTrajectoryIndicator(targetBtn);
-      renderTrajectoryTab(key, animate);
-    }
-
-    function initTrajectoryTabs() {
-      document.querySelectorAll(".trajectory-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.tab;
-          if (key === activeTrajectoryTab) return;
-          selectTrajectoryTab(key, true);
-        });
-      });
-
-      selectTrajectoryTab("experiencia", false);
-      requestAnimationFrame(() => {
-        const currentBtn = document.querySelector(`.trajectory-tab[data-tab="${activeTrajectoryTab}"]`);
-        moveTrajectoryIndicator(currentBtn);
-      });
-
-      window.addEventListener("resize", () => {
-        const currentBtn = document.querySelector(`.trajectory-tab[data-tab="${activeTrajectoryTab}"]`);
-        moveTrajectoryIndicator(currentBtn);
       });
     }
 
-    /* ------------------------------------------------------------
-     * 5. PUBLICAÇÕES (FILTROS INTERATIVOS + CONTAGEM DINÂMICA)
-     * ------------------------------------------------------------ */
-    function initPublications() {
-      const grid = document.getElementById("publications-grid");
-      const filterBtns = document.querySelectorAll("[data-pub-filter]");
-      if (!grid) return;
-
-      const render = (filter) => {
-        const items = filter === "all"
-          ? publicationsData
-          : publicationsData.filter((p) => p.categories.includes(filter));
-
-        grid.innerHTML = items.map((pub) => `
-          <article class="obsidian-glass spotlight-card rounded-2xl p-6 transition-all duration-300 ${pub.highlight ? 'border-amber-500/40 dark:border-[#d6c3a5]/45' : ''}">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="max-w-3xl">
-                ${pub.highlight ? `
-                  <span class="mb-2 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-[#d6c3a5]/20 dark:text-[#e9dac0]">
-                    ★ Menção Honrosa
-                  </span>
-                ` : ""}
-                <h3 class="font-serif text-lg font-semibold leading-snug text-slate-900 dark:text-white sm:text-xl">
-                  ${pub.title}
-                </h3>
-                <p class="mt-1.5 text-sm font-medium text-slate-600 dark:text-slate-300">${pub.authors}</p>
-                <p class="mt-0.5 text-xs italic text-slate-500 dark:text-slate-400">${pub.details}</p>
-              </div>
-            </div>
-            ${pub.links.length ? `
-              <div class="mt-4 flex flex-wrap gap-2.5 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
-                ${pub.links.map((l) => `
-                  <a
-                    href="${l.url}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-medium text-sky-700 transition hover:bg-sky-500 hover:text-white dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300 dark:hover:bg-sky-400 dark:hover:text-slate-950"
-                  >
-                    <span>${l.label}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                `).join("")}
-              </div>
-            ` : ""}
-          </article>
-        `).join("");
-
-        bindSpotlightToCards();
-      };
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterBtns.forEach((b) => b.setAttribute("data-active", String(b === btn)));
-          render(btn.dataset.pubFilter);
-        });
-      });
-
-      render("all");
+    /* Botão Imprimir / PDF */
+    function initPrintButton() {
+      const btn = document.getElementById("print-btn");
+      if (!btn) return;
+      btn.addEventListener("click", () => window.print());
     }
 
-    /* ------------------------------------------------------------
-     * 6. CURSOS E CERTIFICAÇÕES (FILTROS INTERATIVOS)
-     * ------------------------------------------------------------ */
-    function initCourses() {
-      const grid = document.getElementById("courses-grid");
-      const filterBtns = document.querySelectorAll("[data-course-filter]");
-      if (!grid) return;
-
-      const render = (filter) => {
-        const items = filter === "all"
-          ? coursesData
-          : coursesData.filter((c) => c.status === filter);
-
-        grid.innerHTML = items.map((c) => `
-          <article class="obsidian-glass spotlight-card flex flex-col justify-between rounded-2xl p-6">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-medium text-slate-500 dark:text-[#d6c3a5]">${c.org}</span>
-                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                  c.status === "andamento"
-                    ? "bg-sky-500/15 text-sky-700 dark:text-sky-300"
-                    : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                }">
-                  ${c.statusLabel}
-                </span>
-              </div>
-              <h3 class="mt-2.5 font-serif text-lg font-semibold leading-snug text-slate-900 dark:text-white">
-                ${c.name}
-              </h3>
-              <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
-                ${c.description}
-              </p>
-            </div>
-          </article>
-        `).join("");
-
-        bindSpotlightToCards();
-      };
-
-      filterBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          filterBtns.forEach((b) => b.setAttribute("data-active", String(b === btn)));
-          render(btn.dataset.courseFilter);
-        });
-      });
-
-      render("all");
-    }
-
-    /* ------------------------------------------------------------
-     * 7. HUD OBSERVATÓRIO 3D, SPOTLIGHT, SCROLLSPY & CONTATO
-     * ------------------------------------------------------------ */
-    function initObservatoryHUD() {
-      const toggleBtn = document.getElementById("hud-toggle-btn");
-      const viewsBox = document.getElementById("hud-views");
-      const chevron = document.getElementById("hud-chevron");
-      const exploreBtn = document.getElementById("hud-explore-btn");
-      const exitExploreBtn = document.getElementById("exit-explore-btn");
-      const pauseBtn = document.getElementById("hud-pause-btn");
-      const iconPause = document.getElementById("hud-icon-pause");
-      const iconPlay = document.getElementById("hud-icon-play");
-      const viewBtns = document.querySelectorAll(".hud-view-btn");
-
-      if (toggleBtn && viewsBox) {
-        toggleBtn.addEventListener("click", () => {
-          const isOpen = !viewsBox.classList.contains("hidden");
-          viewsBox.classList.toggle("hidden", isOpen);
-          toggleBtn.setAttribute("aria-expanded", String(!isOpen));
-          if (chevron) chevron.classList.toggle("rotate-180", !isOpen);
-        });
-      }
-
-      viewBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          viewBtns.forEach((b) => b.setAttribute("data-active", String(b === btn)));
-          ObservatoryEngine.setView(btn.dataset.view);
-        });
-      });
-
-      const syncExplore = (active) => {
-        if (!exploreBtn) return;
-        exploreBtn.classList.toggle("bg-sky-500", active);
-        exploreBtn.classList.toggle("text-white", active);
-        exploreBtn.classList.toggle("border-sky-500", active);
-      };
-
-      if (exploreBtn) {
-        exploreBtn.addEventListener("click", () => {
-          const next = !ObservatoryEngine.getExplore();
-          ObservatoryEngine.setExplore(next);
-          syncExplore(next);
-        });
-      }
-
-      if (exitExploreBtn) {
-        exitExploreBtn.addEventListener("click", () => {
-          ObservatoryEngine.setExplore(false);
-          syncExplore(false);
-        });
-      }
-
-      if (pauseBtn) {
-        pauseBtn.addEventListener("click", () => {
-          const next = !ObservatoryEngine.getPaused();
-          ObservatoryEngine.setPaused(next);
-          if (iconPause) iconPause.classList.toggle("hidden", next);
-          if (iconPlay) iconPlay.classList.toggle("hidden", !next);
-          pauseBtn.setAttribute("aria-label", next ? "Retomar animação 3D" : "Pausar animação 3D");
-        });
-      }
-    }
-
-    function bindSpotlightToCards() {
-      if (window.matchMedia("(pointer: coarse)").matches) return;
-      document.querySelectorAll(".spotlight-card").forEach((card) => {
-        if (card.dataset.spotlightBound) return;
-        card.dataset.spotlightBound = "true";
-        card.addEventListener("mousemove", (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-        });
-      });
-    }
-
-    function initScrollAndNav() {
-      const header = document.getElementById("site-header");
-      const progressBar = document.getElementById("scroll-progress");
-      const navLinks = document.querySelectorAll("[data-nav-link]");
-      const sections = Array.from(navLinks)
-        .map((l) => document.querySelector(l.getAttribute("href")))
-        .filter(Boolean);
-
-      // Scroll Reveal
-      const reveals = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window) || prefersReducedMotion()) {
-        reveals.forEach((el) => el.classList.add("is-visible"));
-      } else {
-        const obs = new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
-        reveals.forEach((el) => obs.observe(el));
-      }
-
-      // Navegação suave + suporte às âncoras #experiencia e #formacao
-      document.addEventListener("click", (e) => {
-        const link = e.target.closest('a[href^="#"]');
-        if (!link) return;
-        const id = link.getAttribute("href");
-        if (!id || id === "#") return;
-
-        if (id === "#experiencia") selectTrajectoryTab("experiencia", true);
-        if (id === "#formacao") selectTrajectoryTab("formacao", true);
-
-        const target = document.querySelector(id === "#experiencia" || id === "#formacao" ? "#trajetoria" : id);
-        if (!target) return;
-
-        e.preventDefault();
-        const offset = header ? header.offsetHeight + 12 : 76;
-        const top = id === "#topo" ? 0 : target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "auto" : "smooth" });
-      });
-
-      // ScrollSpy + Progresso + Sincronia 3D
-      let ticking = false;
-      const updateScroll = () => {
-        const y = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(y / max, 1) : 0;
-
-        ObservatoryEngine.setScroll(ratio);
-        if (progressBar) progressBar.style.width = `${ratio * 100}%`;
-
-        let currentId = "";
-        sections.forEach((sec) => {
-          if (y >= sec.offsetTop - 200) currentId = `#${sec.id}`;
-        });
-        navLinks.forEach((l) => l.classList.toggle("nav-active", l.getAttribute("href") === currentId));
-
-        ticking = false;
-      };
-
-      window.addEventListener("scroll", () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateScroll);
-        }
-      }, { passive: true });
-      updateScroll();
-    }
-
+    /* Menu Mobile */
     function initMobileMenu() {
       const btn = document.getElementById("mobile-menu-btn");
       const menu = document.getElementById("mobile-menu");
-      const openIcon = document.getElementById("icon-menu-open");
-      const closeIcon = document.getElementById("icon-menu-close");
+      const openIcon = document.getElementById("icon-open");
+      const closeIcon = document.getElementById("icon-close");
       if (!btn || !menu) return;
 
       const setOpen = (open) => {
@@ -2290,33 +1062,86 @@
       };
 
       btn.addEventListener("click", () => setOpen(menu.getAttribute("data-open") !== "true"));
-      menu.querySelectorAll(".mobile-nav-link").forEach((l) => l.addEventListener("click", () => setOpen(false)));
+      menu.querySelectorAll(".mobile-link").forEach((a) => a.addEventListener("click", () => setOpen(false)));
     }
 
-    function initContactActions() {
-      // Copiar e-mail usando document.execCommand('copy') para compatibilidade total em iframes
-      const copyBtn = document.getElementById("copy-email-btn");
-      const emailEl = document.getElementById("email-text");
-      if (copyBtn && emailEl) {
-        copyBtn.addEventListener("click", () => {
-          const email = emailEl.textContent.trim();
-          const temp = document.createElement("textarea");
-          temp.value = email;
-          temp.style.position = "fixed";
-          temp.style.opacity = "0";
-          document.body.appendChild(temp);
-          temp.select();
-          try {
-            document.execCommand("copy");
-            showToast("E-mail copiado para a área de transferência!");
-          } catch (err) {
-            showToast("Não foi possível copiar automaticamente.");
-          }
-          document.body.removeChild(temp);
-        });
-      }
+    /* ScrollSpy suave na barra superior */
+    function initScrollSpy() {
+      const links = document.querySelectorAll("[data-nav-link]");
+      const sections = Array.from(links)
+        .map((l) => document.querySelector(l.getAttribute("href")))
+        .filter(Boolean);
 
-      // Envio do formulário para WhatsApp
+      let ticking = false;
+      const update = () => {
+        const y = window.scrollY;
+        let currentId = "";
+        sections.forEach((sec) => {
+          if (y >= sec.offsetTop - 130) {
+            currentId = `#${sec.id}`;
+          }
+        });
+        links.forEach((l) => l.classList.toggle("nav-item-active", l.getAttribute("href") === currentId));
+        ticking = false;
+      };
+
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+      update();
+    }
+
+    /* Filtros de Publicações e Cursos */
+    function initFilters() {
+      const pubButtons = document.querySelectorAll("[data-pub-filter]");
+      const pubItems = document.querySelectorAll(".pub-item");
+
+      pubButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.pubFilter;
+          pubButtons.forEach((b) => b.setAttribute("data-active", String(b === btn)));
+          pubItems.forEach((item) => {
+            const match = filter === "all" || item.dataset.pubCat === filter;
+            item.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      const courseButtons = document.querySelectorAll("[data-course-filter]");
+      const courseItems = document.querySelectorAll(".course-item");
+
+      courseButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.courseFilter;
+          courseButtons.forEach((b) => b.setAttribute("data-active", String(b === btn)));
+          courseItems.forEach((item) => {
+            const match = filter === "all" || item.dataset.courseStatus === filter;
+            item.classList.toggle("hidden", !match);
+          });
+        });
+      });
+    }
+
+    /* Cópia de E-mail, Cópia de BibTeX e Formulário WhatsApp */
+    function initInteractiveActions() {
+      document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyToClipboard(EMAIL_ADDRESS, "E-mail copiado");
+        });
+      });
+
+      document.querySelectorAll("[data-bibtex]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.bibtex;
+          if (bibtexEntries[key]) {
+            copyToClipboard(bibtexEntries[key], "Referência BibTeX copiada");
+          }
+        });
+      });
+
       const form = document.getElementById("contact-form");
       if (form) {
         form.addEventListener("submit", (e) => {
@@ -2326,32 +1151,23 @@
           if (!name || !message) return;
 
           const text = `Olá, Rai! Meu nome é ${name}.\n\n${message}`;
-          showToast("Abrindo o WhatsApp com sua mensagem...");
+          showToast("Redirecionando para o WhatsApp...");
           window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
           setTimeout(() => form.reset(), 450);
         });
       }
     }
 
-    /* Inicialização Geral */
+    /* Inicialização */
     document.addEventListener("DOMContentLoaded", () => {
-      initThemeToggle();
-      initBioPhotoFallback();
-      initTrajectoryTabs();
-      initPublications();
-      initCourses();
-      initObservatoryHUD();
-      bindSpotlightToCards();
-      initScrollAndNav();
+      initOptionalPhoto();
+      initTheme();
+      initPrintButton();
       initMobileMenu();
-      initContactActions();
+      initScrollSpy();
+      initFilters();
+      initInteractiveActions();
     });
-
-    /* Inicia a cena 3D após o carregamento completo da janela */
-    window.onload = function () {
-      ObservatoryEngine.init();
-      ObservatoryEngine.animate();
-    };
   </script>
 </body>
 </html>
