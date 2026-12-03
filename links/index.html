@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- =====================================================================
+         TÍTULO E DESCRIÇÃO DA PÁGINA (Aparece na aba do navegador e no Google)
+         Altere "Seu Nome" e a descrição abaixo.
+    ====================================================================== -->
+    <title>Prof. Rai | Links</title>
+    <meta name="description" content="Links oficiais, portfólio e redes sociais de Seu Nome.">
+
+    <!-- Fonte Inter do Google Fonts (com fallback para fontes do sistema) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS para utilitários de layout e responsividade -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* =====================================================================
+           PERSONALIZAÇÃO DE CORES (VARIÁVEIS CSS)
+           Altere os códigos hexadecimais abaixo para mudar o visual da página.
+        ====================================================================== */
+        :root {
+            /* Tema Claro (Padrão) */
+            --bg-page: #fafafa;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f4f4f5;
+            --text-primary: #18181b;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+            --border-color: #e4e4e7;
+            --border-hover: #d4d4d8;
+
+            /* Cores do Botão Principal (Destaque) */
+            --accent-bg: #18181b;
+            --accent-bg-hover: #27272a;
+            --accent-text: #ffffff;
+
+            /* Sombra suave nos cartões */
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 8px 20px -6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Tema Escuro */
+        [data-theme="dark"] {
+            --bg-page: #09090b;
+            --bg-card: #18181b;
+            --bg-card-hover: #27272a;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border-color: #27272a;
+            --border-hover: #3f3f46;
+
+            /* Cores do Botão Principal no Tema Escuro */
+            --accent-bg: #fafafa;
+            --accent-bg-hover: #e4e4e7;
+            --accent-text: #09090b;
+
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 10px 24px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Configurações base */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Estilo dos cartões de link */
+        .link-card {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-2px);
+            background-color: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .link-card:active {
+            transform: translateY(0);
+        }
+
+        /* Estilo do botão principal em destaque */
+        .link-card-primary {
+            background-color: var(--accent-bg);
+            color: var(--accent-text);
+            border: 1px solid var(--accent-bg);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        .link-card-primary:hover {
+            transform: translateY(-2px);
+            background-color: var(--accent-bg-hover);
+            border-color: var(--accent-bg-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .link-card-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Destaque sutil no hover para o botão do WhatsApp */
+        .link-card-whatsapp:hover {
+            border-color: #25D366;
+            box-shadow: 0 8px 20px -6px rgba(37, 211, 102, 0.2);
+        }
+
+        .link-card-whatsapp:hover .whatsapp-icon {
+            color: #25D366 !important;
+        }
+
+        /* Botões iconográficos (Tema, Compartilhar, Redes Sociais) */
+        .icon-btn {
+            color: var(--text-secondary);
+            background-color: transparent;
+            border: 1px solid transparent;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--text-primary);
+            background-color: var(--bg-card-hover);
+            border-color: var(--border-color);
+            transform: translateY(-1px);
+        }
+
+        /* Animação de entrada suave */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Notificação Toast (Link copiado) */
+        #toast {
+            background-color: var(--accent-bg);
+            color: var(--accent-text);
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+
+    <!-- Script executado antes da renderização para evitar piscar o tema errado -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {
+                // Caso o localStorage esteja bloqueado, mantém o padrão
+            }
+        })();
+    </script>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between px-4 py-8 sm:py-12">
+
+    <!-- =====================================================================
+         BARRA SUPERIOR: BOTÃO DE ALTERNAR TEMA (CLARO / ESCURO)
+    ====================================================================== -->
+    <div class="w-full max-w-md flex justify-end mb-4">
+        <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Alternar tema claro e escuro"
+            title="Alternar tema"
+            class="icon-btn p-2.5 rounded-full focus:outline-none focus:ring-2 focus:ring-zinc-400"
+        >
+            <!-- Ícone Sol (visível no tema escuro) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <!-- Ícone Lua (visível no tema claro) -->
+            <svg id="icon-moon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         CONTEÚDO PRINCIPAL
+    ====================================================================== -->
+    <main class="w-full max-w-md flex-1 flex flex-col items-center animate-fade-up">
+
+        <!-- =================================================================
+             SEÇÃO DE PERFIL (FOTO, NOME, ARROBA E BIO)
+        ================================================================== -->
+        <header class="flex flex-col items-center text-center mb-8 w-full">
+            <!--
+                COMO TROCAR A FOTO DE PERFIL:
+                1. Suba sua foto (ex: "foto.jpg") na mesma pasta deste arquivo index.html no GitHub.
+                2. Remova os comentários da tag <img> abaixo e apague o bloco <svg> de placeholder.
+            -->
+            <div class="w-24 h-24 rounded-full overflow-hidden mb-4 flex items-center justify-center border"
+                 style="border-color: var(--border-color); background-color: var(--bg-card);">
+
+                <!-- DESCOMENTE A LINHA ABAIXO PARA USAR SUA PRÓPRIA FOTO: -->
+                <img src="img/rai.png" alt="Rai" class="w-full h-full object-cover">
+
+                <!-- Avatar SVG minimalista (placeholder padrão) -->
+                <svg class="w-12 h-12" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                </svg>
+            </div>
+
+            <!-- Altere seu nome aqui -->
+            <h1 class="text-xl font-semibold tracking-tight">Prof. Rai</h1>
+
+            <!-- Altere seu @usuário aqui -->
+            <p class="text-sm font-medium mt-0.5" style="color: var(--text-muted);">@r.gtorres</p>
+
+            <!-- Altere sua descrição curta (bio) aqui -->
+            <p class="text-sm leading-relaxed mt-3 max-w-xs" style="color: var(--text-secondary);">
+                Professor de Física | Mestre em Ensino de Ciências e Matemática | Doutorando em Ensino de Ciências e Matemática
+            </p>
+        </header>
+
+        <!-- =================================================================
+             SEÇÃO DE LINKS PRINCIPAIS
+             Altere o atributo href="https://..." em cada link abaixo.
+        ================================================================== -->
+        <nav aria-label="Links principais" class="w-full flex flex-col gap-3.5">
+
+            <!-- LINK 1: Aulas Particulares (Destaque Principal) -->
+            <a href="https://raigarciatorres.github.io" target="_blank" rel="noopener noreferrer"
+               class="link-card-primary w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-medium">
+                <span class="flex items-center gap-3.5">
+                    <!-- Ícone Livro / Ensino -->
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"></path>
+                    </svg>
+                    <span>Aulas Particulares</span>
+                </span>
+                <svg class="w-4 h-4 opacity-70 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+            </a>
+
+            <!-- LINK 2: Currículo Lattes (Substitua SEU-ID-LATTES pelo seu código) -->
+            <a href="hhttps://busca-cv-lattes.cnpq.br/curriculo/1641463862771835" target="_blank" rel="noopener noreferrer"
+               class="link-card w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-medium">
+                <span class="flex items-center gap-3.5">
+                    <!-- Ícone Acadêmico / Capelo -->
+                    <svg class="w-5 h-5 shrink-0" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"></path>
+                    </svg>
+                    <span>Currículo Lattes</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+
+            <!-- LINK 3: Currículo Vitae -->
+            <a href="https://raigarciatorres.github.io/curriculo/" target="_blank" rel="noopener noreferrer"
+               class="link-card w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-medium">
+                <span class="flex items-center gap-3.5">
+                    <!-- Ícone Currículo / Documento -->
+                    <svg class="w-5 h-5 shrink-0" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"></path>
+                    </svg>
+                    <span>Currículo Vitae</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+
+            <!-- LINK 4: ORCID (Substitua 0000-0000-0000-0000 pelo seu ID ORCID) -->
+            <a href="https://orcid.org/0000-0002-6860-0905" target="_blank" rel="noopener noreferrer"
+               class="link-card w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-medium">
+                <span class="flex items-center gap-3.5">
+                    <!-- Ícone Identificação Acadêmica / ORCID -->
+                    <svg class="w-5 h-5 shrink-0" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.5"></circle>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 10.5v5.5M8.5 8h.01M11.75 16v-5.5h2.25a2.75 2.75 0 1 1 0 5.5h-2.25Z"></path>
+                    </svg>
+                    <span>ORCID</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+
+            <!-- LINK 5: WhatsApp (Substitua 5500000000000 pelo seu número com DDI e DDD) -->
+            <a href="https://wa.me/5515997693102" target="_blank" rel="noopener noreferrer"
+               class="link-card link-card-whatsapp w-full flex items-center justify-between px-5 py-4 rounded-2xl text-sm font-medium">
+                <span class="flex items-center gap-3.5">
+                    <!-- Ícone WhatsApp -->
+                    <svg class="whatsapp-icon w-5 h-5 shrink-0 transition-colors duration-200" style="color: var(--text-secondary);" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1Zm0 0a5 5 0 0 0 5 5m0 0h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1Z"></path>
+                    </svg>
+                    <span>WhatsApp</span>
+                </span>
+                <svg class="w-4 h-4 shrink-0" style="color: var(--text-muted);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+
+        </nav>
+
+        <!-- =================================================================
+             BOTÃO DISCRETO DE COMPARTILHAR PÁGINA
+        ================================================================== -->
+        <div class="mt-6">
+            <button
+                id="share-btn"
+                type="button"
+                class="icon-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium focus:outline-none focus:ring-2 focus:ring-zinc-400"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 1 1 0-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 1 0 5.367-2.684 3 3 0 0 0-5.367 2.684zm0 9.316a3 3 0 1 0 5.368 2.684 3 3 0 0 0-5.368-2.684z"></path>
+                </svg>
+                <span>Compartilhar página</span>
+            </button>
+        </div>
+
+        <!-- =================================================================
+             ÍCONES DE REDES SOCIAIS
+             Substitua os links (href) pelos seus perfis reais.
+        ================================================================== -->
+        <div class="flex items-center justify-center gap-3 mt-8" aria-label="Redes sociais">
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/r.gtorres" target="_blank" rel="noopener noreferrer"
+               aria-label="Instagram" title="Instagram" class="icon-btn p-2.5 rounded-full">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"></circle>
+                </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com/in/raigarciatorres" target="_blank" rel="noopener noreferrer"
+               aria-label="LinkedIn" title="LinkedIn" class="icon-btn p-2.5 rounded-full">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/raigarciatorres" target="_blank" rel="noopener noreferrer"
+               aria-label="GitHub" title="GitHub" class="icon-btn p-2.5 rounded-full">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://youtube.com/@seuperfil" target="_blank" rel="noopener noreferrer"
+               aria-label="YouTube" title="YouTube" class="icon-btn p-2.5 rounded-full">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"></polygon>
+                </svg>
+            </a>
+
+            <!-- E-mail (Altere para o seu endereço de e-mail) -->
+            <a href="mailto:raigarciatorres@outlook.com"
+               aria-label="E-mail" title="E-mail" class="icon-btn p-2.5 rounded-full">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6"></path>
+                </svg>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         RODAPÉ
+    ====================================================================== -->
+    <footer class="mt-12 text-center">
+        <p class="text-xs" style="color: var(--text-muted);">
+            &copy; 2026 Seu Nome
+        </p>
+    </footer>
+
+    <!-- =====================================================================
+         NOTIFICAÇÃO TOAST (FEEDBACK AO COPIAR O LINK)
+    ====================================================================== -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none px-4 py-2.5 rounded-full text-xs font-medium shadow-lg"
+    >
+        Link copiado!
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT MINIMALISTA (TEMA CLARO/ESCURO E COPIAR LINK)
+    ====================================================================== -->
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const iconSun = document.getElementById('icon-sun');
+            const iconMoon = document.getElementById('icon-moon');
+            const shareBtn = document.getElementById('share-btn');
+            const toast = document.getElementById('toast');
+
+            let toastTimeout = null;
+
+            // Atualiza qual ícone (sol ou lua) deve aparecer conforme o tema atual
+            function updateThemeIcons() {
+                const isDark = root.getAttribute('data-theme') === 'dark';
+                if (isDark) {
+                    iconSun.classList.remove('hidden');
+                    iconMoon.classList.add('hidden');
+                } else {
+                    iconSun.classList.add('hidden');
+                    iconMoon.classList.remove('hidden');
+                }
+            }
+
+            // Alterna entre tema claro e escuro e salva no localStorage
+            themeToggleBtn.addEventListener('click', function () {
+                const currentTheme = root.getAttribute('data-theme');
+                const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', nextTheme);
+                try {
+                    localStorage.setItem('theme', nextTheme);
+                } catch (e) {
+                    // Ignora erro caso localStorage não esteja disponível
+                }
+                updateThemeIcons();
+            });
+
+            // Exibe a notificação "Link copiado!" por 2.5 segundos
+            function showToast() {
+                clearTimeout(toastTimeout);
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                toastTimeout = setTimeout(function () {
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                    toast.classList.add('opacity-0', 'translate-y-4');
+                }, 2500);
+            }
+
+            // Copia a URL atual para a área de transferência
+            function copyCurrentUrl() {
+                const url = window.location.href;
+                try {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = url;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'absolute';
+                    tempInput.style.left = '-9999px';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    tempInput.setSelectionRange(0, 99999);
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    showToast();
+                } catch (err) {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(showToast).catch(function () {});
+                    }
+                }
+            }
+
+            shareBtn.addEventListener('click', copyCurrentUrl);
+
+            // Inicializa os ícones do tema ao carregar a página
+            updateThemeIcons();
+        })();
+    </script>
+</body>
+</html>
